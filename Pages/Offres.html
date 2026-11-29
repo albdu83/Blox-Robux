@@ -73,49 +73,37 @@
           margin-bottom: 20px;
         "
       >
-        <div
-          id="message-infos-container"
-          style="
-            width: 67vw;
-            min-height: 10vh;
-            background-color: rgba(255, 167, 53, 0.479);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 10px;
-            padding: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            border: 3px solid #b6610098;
-          "
-        >
-          <div
-            id="message-infos"
-            style="
-              display: flex;
-              flex-direction: column;
-              text-align: start;
-              width: 100%;
-              gap: 20px;
-              font-weight: 500;
-            "
-          >
-            <div style="text-decoration: underline; font-weight: 600">
-              À tou(te)s les utilisateur(rice)s :
-            </div>
-            <span id="message-infos-content"
-              >Nous rencontrons quelques problèmes derniers problèmes. Notre
-              système d'ajout des R$ est temporairement indisponible pour le
-              partenaire <strong>Theoreme Reach</strong>. Vous pouvez toujours
-              continuez vos activités sur <strong>CPX Research</strong>,
-              <strong>Lootably</strong> et <strong>TimeWall</strong>.</span
-            >
-            <span
-              >Nous vous remercions de votre patience et de votre
-              compréhension.</span
-            >
-            <span>Merci de bien vouloir nous en excuser.</span>
+        <main class="card" aria-labelledby="title">
+          <div class="eyebrow">
+            <span class="sparkle" aria-hidden="true">✦</span> La magie approche
+            <span class="sparkle" aria-hidden="true">✦</span>
           </div>
-        </div>
+          <h1 id="title">L'évènement arrive dans…</h1>
+          <p class="subtitle">Le Père Noël prépare déjà son traîneau 🎅</p>
+          <section
+            class="countdown"
+            aria-label="Compte à rebours"
+            aria-live="polite"
+          >
+            <div class="time-box">
+              <span id="days" class="number">00</span
+              ><span class="label">jours</span>
+            </div>
+            <div class="time-box">
+              <span id="hours" class="number">00</span
+              ><span class="label">heures</span>
+            </div>
+            <div class="time-box">
+              <span id="minutes" class="number">00</span
+              ><span class="label">minutes</span>
+            </div>
+            <div class="time-box">
+              <span id="seconds" class="number">00</span
+              ><span class="label">secondes</span>
+            </div>
+          </section>
+        </main>
+        <div class="snow" aria-hidden="true"></div>
       </div>
       <style>
         @media (max-width: 460px) {
@@ -568,6 +556,7 @@
       <script src="../JS/Animation.js" defer></script>
       <script src="../JS/SysRbx.js" defer></script>
       <script src="../JS/Offres.js" defer></script>
+      <script src="../JS/Timer.js" defer></script>
 
       <div id="Block" class="hub-fade">
         <!-- COLONNE GAUCHE -->
