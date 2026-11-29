@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blox R$ - Calendrier</title>
+    <link rel="stylesheet" href="Calendrier.css" />
+  </head>
+  <body>
+    <div id="disconnect">
+      <h1>Vous avez été déconnecté... 😭</h1>
+      <h2>
+        Pour accéder aux fonctions du site web, merci de bien vouloir vous
+        (re)connecter.
+      </h2>
+      <a href="../Authentification/connexion">Se connecter ?</a>
+    </div>
+    <div id="transition" class="fade-transition active">
+      <img src="../img/Robux.png" id="image" alt="Logo Blox Robux" />
+      <div class="text" id="text-chargement">Chargement...</div>
+    </div>
+    <div id="body">
+      <header>
+        <!-- LEFT : logo + solde -->
+        <div class="header-left">
+          <a href="../">
+            <img src="../img/logo.png" alt="Logo Blox Robux" />
+          </a>
+        </div>
+        <div class="minisolde-box">
+          <span id="balance">0 R$</span>
+        </div>
+
+        <!-- TITRE CENTRÉ DANS LE FLEX -->
+        <div class="header-title">Blox R$</div>
+
+        <!-- NAVIGATION -->
+        <div class="minisolde-box" style="visibility: hidden">
+          <span>0 R$</span>
+        </div>
+
+        <div class="logo2">
+          <img src="../img/Barres.png" alt="Barres" id="barres" />
+        </div>
+      </header>
+      <div class="header-shadow"></div>
+      <div class="navigation" id="navigation">
+        <div class="nav-panel" id="nav-panel">
+          <div class="logo2" id="logo2">
+            <img src="../img/Back.png" alt="Barres" id="barres2" />
+          </div>
+          <ul class="nave">
+            <li>
+              <a id="lien-profil" href="#">
+                <span>Aucun compte</span>
+                <img id="avatar-roblox" src="../img/default-avatar.png" />
+              </a>
+            </li>
+            <li><a id="btn-Retour" href="../">Accueil</a></li>
+            <li><a id="btn-lb" href="../Stats/Leaderboard">Leaderboard</a></li>
+            <li><a id="btn-win" href="../Pages/Offres">Gagner des R$</a></li>
+            <li><a id="btn-retrait" href="../Pages/Retraits">Retirer</a></li>
+            <li><a id="btn-profil" href="../Pages/Profil">Profil</a></li>
+            <li>
+              <a id="btn-Giveaways" href="../Pages/Giveaways">Giveaways</a>
+            </li>
+          </ul>
+          <div class="loadimg"></div>
+        </div>
+      </div>
+
+      <div id="calendrier">
+        <div id="calendrier-content">
+          <h1>🎄Calendrier de l'avant🎄</h1>
+          <div class="description">
+            <p>
+              Voici le calendrier de l’Avent Blox R$ ! Ouvre une case chaque
+              jour pour découvrir une récompense, un défi ou une surprise. Une
+              récompense spéciale t’attend dans la dernière case !
+            </p>
+            <button id="Info-B">En savoir plus</button>
+          </div>
+          <div id="Info-O">
+            <div id="Info-O-Container">
+              <button id="close-info">×</button>
+              <h3>
+                Informations supplémentaires sur le calendrier de l’avant !
+              </h3>
+              <p>
+                Voici le calendrier de l'avant de Blox R$ ! Chaque jour, ouvrez
+                une case pour découvrir ce qui s'y cache. Vous pourrez tomber
+                sur des récompenses en R$, des défis ou encore des titres, des
+                décorations d'avatar et même des rôles exclusifs qui seront
+                ajoutés plus tard dans l'année. Une récompense spéciale est
+                prévue pour la dernière case du calendrier.
+              </p>
+            </div>
+          </div>
+          <div id="calendrier-grid">
+            <div class="card" data-day="1">
+              Jour 1 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="2">
+              Jour 2 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="3">
+              Jour 3 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="4">
+              Jour 4 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="5">
+              Jour 5 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="6">
+              Jour 6 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="7">
+              Jour 7 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="8">
+              Jour 8 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="9">
+              Jour 9 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="10">
+              Jour 10 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="11">
+              Jour 11 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="12">
+              Jour 12 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="13">
+              Jour 13 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="14">
+              Jour 14 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="15">
+              Jour 15 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="16">
+              Jour 16 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="17">
+              Jour 17 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="18">
+              Jour 18 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="19">
+              Jour 19 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="20">
+              Jour 20 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="21">
+              Jour 21 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="22">
+              Jour 22 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="23">
+              Jour 23 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card" data-day="24">
+              Jour 24 <button class="lock-button">⚙️</button>
+            </div>
+            <div class="card special-reward" data-day="25">Cadeau spécial</div>
+          </div>
+        </div>
+      </div>
+      <section id="defis-card" class="defis-card">
+        <h2>Mes défis</h2>
+        <p id="defis-message">Chargement des défis…</p>
+        <ul id="defis-list"></ul>
+      </section>
+
+      <div id="reward-modal" class="reward-modal" hidden>
+        <section
+          class="reward-card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reward-title"
+        >
+          <button
+            id="close-reward"
+            class="close-reward"
+            type="button"
+            aria-label="Fermer"
+          >
+            ×
+          </button>
+          <div class="reward-icon">🎁</div>
+          <h2 id="reward-title">Récompense reçue !</h2>
+          <p id="reward-message"></p>
+        </section>
+      </div>
+
+      <div class="notifications-wrapper">
+        <button
+          id="notificationsButton"
+          class="notifications-button"
+          type="button"
+          aria-label="Afficher les notifications"
+          aria-controls="notificationsPanel"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true">🔔</span>
+          <span id="notificationsBadge" class="notifications-badge" hidden
+            >1</span
+          >
+        </button>
+
+        <section
+          id="notificationsPanel"
+          class="notifications-panel"
+          aria-labelledby="notificationsTitle"
+          hidden
+        >
+          <header class="notifications-header">
+            <div>
+              <h2 id="notificationsTitle">Notifications</h2>
+              <p>Retrouve ici les dernières nouvelles de ton compte.</p>
+            </div>
+
+            <button
+              id="closeNotificationsButton"
+              class="notifications-close"
+              type="button"
+              aria-label="Fermer les notifications"
+            >
+              &times;
+            </button>
+          </header>
+
+          <div id="notifications" class="notifications-list"></div>
+        </section>
+      </div>
+
+      <div class="separator"></div>
+      <div id="Block">
+        <!-- COLONNE GAUCHE -->
+        <div class="side">
+          <img src="../img/BloxImg.png" alt="BloxRobuxLogo" />
+        </div>
+
+        <!-- COLONNE CENTRALE -->
+        <div id="BlockBottom">
+          <div class="infos">
+            <div class="col">
+              <h2>A propos de nous</h2>
+              <ul>
+                <li><a href="Bio">Biographie du site</a></li>
+                <li><a href="Security">Paiements sécurisés</a></li>
+                <li><a href="Support">Support</a></li>
+                <li>
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@bloxrbx.fr"
+                    >Nous contacter</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="col">
+              <h2>Mentions légales</h2>
+              <ul>
+                <li><a href="../Legal/CGU">Conditions d'utilisations</a></li>
+                <li><a href="../Legal/PCF">Politique de confidentialité</a></li>
+              </ul>
+            </div>
+
+            <div class="col">
+              <h2>Réseaux sociaux</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://discord.gg/QQMRtfBXpq"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Discord</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://youtube.com/@bloxrbx00"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >YouTube</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/bloxrbx/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Instagram</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.tiktok.com/@bloxrbx.fr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >TikTok</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLONNE DROITE VIDE -->
+        <div class="side empty"></div>
+      </div>
+    </div>
+
+    <script
+      src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"
+      defer
+    ></script>
+    <script
+      src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"
+      defer
+    ></script>
+    <script
+      src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.5/purify.min.js"
+      defer
+    ></script>
+    <script src="../JS/Server.js" defer></script>
+    <script src="../JS/Animation.js" defer></script>
+    <script src="../JS/Calendrier.js" defer></script>
+    <script src="../JS/SysRbx.js" defer></script>
+  </body>
+</html>
