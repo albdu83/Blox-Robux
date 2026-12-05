@@ -151,7 +151,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   function updateCards(progress) {
     for (const card of cards) {
       const day = Number(card.dataset.day);
-      const unlocked = Number.isInteger(day) && day <= progress;
+      const unlocked = Number.isInteger(day) && day === progress;
+      const isPast = Number.isInteger(day) && day < progress;
 
       card.setAttribute("aria-disabled", String(!unlocked));
 
@@ -166,6 +167,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       button.disabled = !unlocked;
       button.textContent = unlocked ? "🎁" : "🔒";
+      button.textContent = isPast ? "✅" : button.textContent;
       button.setAttribute(
         "aria-label",
         unlocked ? `Ouvrir la case ${day}` : `Case ${day} verrouillée`,
