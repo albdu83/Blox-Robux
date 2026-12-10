@@ -1,617 +1,2452 @@
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blox R$ - Gagner</title>
-    <link rel="stylesheet" href="Offres.css" />
-    <link rel="icon" type="image/png" href="../img/Bloxlogo.png" />
-  </head>
-  <body>
-    <div id="disconnect">
-      <h1>Vous avez été déconnecté... 😭</h1>
-      <h2>
-        Pour accéder aux fonctions du site web, merci de bien vouloir vous
-        (re)connecter.
-      </h2>
-      <a href="../Authentification/connexion">Se connecter ?</a>
-    </div>
-    <div id="transition" class="fade-transition active">
-      <img src="../img/Robux.png" id="image" alt="Logo Blox Robux" />
-      <div class="text" id="text-chargement">Chargement...</div>
-    </div>
-    <div class="notifbackground" id="notifbackgroundwin">
-      <div id="sous-notifbackground">
-        <img src="../img/close.png" alt="close" id="closenotif2" />
-        <div class="notif" id="notifwin">
-          <img src="../img/Win.gif" alt="Win.gif" />
-          <h2 id="gainnotif">Bravo, vous venez de gagner ..R$ sur le site !</h2>
-          <p>D'autres offres vous attendent ! Alors ne perdez pas de temps !</p>
-          <button id="closenotif">retourner aux enquêtes</button>
-        </div>
-      </div>
-    </div>
-    <div id="body">
-      <header>
-        <!-- LEFT : logo + solde -->
-        <div class="header-left">
-          <a href="../">
-            <img src="../img/logo.png" alt="Logo Blox Robux" />
-          </a>
-        </div>
-        <div class="minisolde-box">
-          <span id="balance">0 R$</span>
-        </div>
+/* ===================== */
+/* POLICE & BASE GLOBALE */
+/* ===================== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
 
-        <!-- TITRE CENTRÉ DANS LE FLEX -->
-        <div class="header-title">Blox R$</div>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
 
-        <!-- NAVIGATION -->
-        <div class="minisolde-box" style="visibility: hidden">
-          <span>0 R$</span>
-        </div>
+html {
+  font-size: 16px;
+}
 
-        <div class="logo2">
-          <img src="../img/Barres.png" alt="Barres" id="barres" />
-        </div>
-      </header>
-      <!-- Bandeau de boost -->
-      <div id="boost-banner" style="display: none">
-        🚀 Boost actif ! +<span id="boost-percent">0</span>% de gains sur toutes
-        les offres !
-        <img src="../img/close.png" alt="close" id="boostclose" />
-      </div>
+body {
+  min-height: 100vh;
+  line-height: 1.6;
+  margin: 0;
+  overflow-x: hidden;
+  font-family: "Poppins", system-ui, sans-serif;
+  color: #e5e7eb;
+  position: relative;
 
-      <div class="header-shadow"></div>
+  background:
+    radial-gradient(
+      900px 500px at 20% 0%,
+      rgba(99, 102, 241, 0.15),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px 500px at 80% 10%,
+      rgba(59, 130, 246, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      1200px 800px at center bottom,
+      #0b0b0f 0%,
+      #070707 60%,
+      #050505 100%
+    );
+}
 
-      <div
-        style="
-          width: 100%;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          margin-bottom: 20px;
-        "
-      >
-        <main class="card" aria-labelledby="title">
-          <div class="eyebrow">
-            <span class="sparkle" aria-hidden="true">✦</span> La magie approche
-            <span class="sparkle" aria-hidden="true">✦</span>
-          </div>
-          <h1 id="title">L'évènement est en cours</h1>
-          <p class="subtitle">Le Père Noël prépare déjà son traîneau 🎅</p>
-          
-          <a href="https://www.bloxrbx.fr/Event/Calendrier"><button style="padding: 10px; border-radius: 15px; cursor: pointer;">Voir l'évenèment</button></a>
-        </main>
-        <div class="snow" aria-hidden="true"></div>
-      </div>
-      <style>
-        @media (max-width: 460px) {
-          #message-infos-container {
-            width: 90vw !important;
-          }
-        }
-      </style>
+/* ajoute des “blocs visuels” dans la page */
+.offers-container::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(91, 92, 255, 0.15), transparent 70%);
+  top: 200px;
+  left: -100px;
+  filter: blur(30px);
+  z-index: -1;
+}
 
-      <div class="navigation" id="navigation">
-        <div class="nav-panel" id="nav-panel">
-          <div class="logo2" id="logo2">
-            <img src="../img/Back.png" alt="Barres" id="barres2" />
-          </div>
-          <ul class="nave">
-            <li>
-              <div class="solde-box">
-                <span>💰 Solde :</span>
-                <span id="balance2">0,00 R$</span>
-              </div>
-            </li>
-            <li><a id="btn-Retour" href="../">Accueil</a></li>
-            <li><a id="btn-lb" href="../Stats/Leaderboard">Leaderboard</a></li>
-            <li><a id="btn-win" href="Offres">Gagner des R$</a></li>
-            <li><a id="btn-retrait" href="Retraits">Retirer</a></li>
-            <li><a id="btn-profil" href="Profil">Profil</a></li>
-            <li><a id="btn-Giveaways" href="Giveaways">Giveaways</a></li>
-          </ul>
-        </div>
-      </div>
+.offers-container::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(0, 255, 200, 0.1), transparent 70%);
+  bottom: 100px;
+  filter: blur(40px);
+  z-index: -1;
+}
 
-      <div id="app-desktop">
-        <div class="page-wrap">
-          <div id="message-dis-container" class="hub-fade">
-            <div class="message-side-card message-side-left">
-              <span class="side-icon">💡</span>
-              <div class="side-text">
-                <strong>Astuce</strong>
-                <span
-                  >Répondez pertinemment aux sondages pour débloquer plus
-                  d'offres ciblées.</span
-                >
-              </div>
-            </div>
+.panel-card iframe {
+  border-radius: 10px;
+}
 
-            <div id="messageDis">
-              <h3 id="distitre">...</h3>
-              <span id="discontexte">...</span>
-            </div>
+.panel-card {
+  display: flex;
+  flex-direction: column;
+}
+/* BADGE */
+.badge {
+  background: #ffea00;
+  color: black;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
 
-            <div class="message-side-card message-side-right">
-              <span class="side-icon">🔥</span>
-              <div class="side-text">
-                <strong>Offre vedette</strong>
-                <span
-                  >CPX Research : sondages rapides, paiement instantané.</span
-                >
-              </div>
-            </div>
-          </div>
+/* ===================== */
+/* TRANSITION CHARGEMENT  */
+/* ===================== */
+.fade-transition {
+  position: fixed;
+  inset: 0;
 
-          <div
-            class="title-container hub-fade"
-            style="
-              width: 100%;
-              display: flex;
-              justify-content: center;
-              margin: 20px 0;
-            "
-          >
-            <div
-              style="
-                width: 70%;
-                display: flex;
-                justify-content: space-between;
-                align-items: start;
-              "
-            >
-              <h1 style="color: rgba(67, 67, 233, 0.637)" class="hub-fade">
-                Gagnez vos premiers R$
-              </h1>
-            </div>
-          </div>
+  z-index: 9999;
 
-          <div class="offers-header-container hub-fade">
-            <div class="offers-header">
-              <h3>
-                Complétez des offres et gagnez des récompenses instantanées
-              </h3>
-              <p>
-                Pour cela vous pouvez choisir un des mur d'offres ci-dessous
-              </p>
-            </div>
-          </div>
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
 
-          <div class="offers-container">
-            <button class="offerwall-back-btn" id="offerwallBackBtn">
-              ← Retour
-            </button>
+  background: linear-gradient(135deg, #0f172a, #1e1b4b, #2563eb);
 
-            <div class="offers-tabs-sous-container">
-              <div class="offers-tabs-container">
-                <div class="offers-tabs">
-                  <button class="tab-btn active" data-tab="cpx">
-                    <img
-                      src="../img/cpx.jpg"
-                      alt="CPX Research"
-                      class="tab-btn-icon"
-                    />
-                    CPX Research
-                  </button>
-                  <button class="tab-btn" data-tab="timewall">
-                    <img
-                      src="../img/Timewall.png"
-                      alt="TimeWall"
-                      class="tab-btn-icon"
-                    />
-                    TimeWall
-                  </button>
-                  <button class="tab-btn" data-tab="theoremreach">
-                    <img
-                      src="../img/theoremereach_logo.png"
-                      alt="TheoremReach"
-                      class="tab-btn-icon"
-                    />
-                    TheoremReach
-                  </button>
-                  <button class="tab-btn" data-tab="lootably">
-                    <img
-                      src="../img/lootably.jpg"
-                      alt="Lootably"
-                      class="tab-btn-icon"
-                    />
-                    Lootably
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+  transition:
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.9s ease;
+}
 
-          <div class="offers-header-container hub-fade">
-            <div class="offers-header">
-              <h3>
-                Obtenez des R$ simplement en nous rejoignant sur les réseaux
-                sociaux
-              </h3>
-            </div>
-          </div>
+.fade-transition::before {
+  content: "";
 
-          <div class="deskmedia-grid-container hub-fade">
-            <div id="deskmedia-grid">
-              <div id="medias-show">
-                <div class="media_card">
-                  <a
-                    href="https://youtube.com/@bloxrbx00"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><img
-                      src="../img/YouTube_Desktop.jpg"
-                      alt="YouTube"
-                      class="Desk_media_img"
-                      data-link="youtube"
-                  /></a>
-                </div>
+  position: absolute;
+  inset: 0;
 
-                <div class="media_card">
-                  <a
-                    href="https://discord.gg/QQMRtfBXpq"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><img
-                      src="../img/discord_Desktop.png"
-                      alt="Discord"
-                      class="Desk_media_img"
-                      data-link="discord"
-                  /></a>
-                </div>
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.08),
+    transparent 70%
+  );
 
-                <div class="media_card">
-                  <a
-                    href="https://www.instagram.com/bloxrbx/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><img
-                      src="../img/instagram_Desktop.png"
-                      alt="Instagram"
-                      class="Desk_media_img"
-                      data-link="instagram"
-                  /></a>
-                </div>
+  animation: pulseBG 2s infinite alternate;
+}
 
-                <div class="media_card">
-                  <a
-                    href="https://www.tiktok.com/@bloxrbx.fr"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><img
-                      src="../img/tiktok_Desktop.png"
-                      alt="TikTok"
-                      class="Desk_media_img"
-                      data-link="tiktok"
-                  /></a>
-                </div>
-              </div>
-            </div>
-          </div>
+@keyframes pulseBG {
+  from {
+    transform: scale(1);
+    opacity: 0.5;
+  }
 
-          <div
-            class="informations hub-fade"
-            id="info"
-            style="text-align: center"
-          >
-            <img src="../img/discordlogo.png" alt="Logo Discord" />
-            <p>
-              Obtenez de l'aide sur
-              <a
-                href="https://discord.gg/QQMRtfBXpq"
-                target="_blank"
-                rel="noopener noreferrer"
-                >notre serveur Discord</a
-              >!
-            </p>
-          </div>
-        </div>
-      </div>
+  to {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
 
-      <!-- MUR D'OFFRES — cœur de la page -->
-      <main class="offerwall-page-main">
-        <div class="offers-container">
-          <div class="offers-content">
-            <div class="tab-panel active" data-panel="cpx">
-              <div class="panel-card">
-                <h3>📊 CPX Research</h3>
-                <p>Réponds à des sondages rapides et gagne des R$.</p>
-                <div id="sous-container-wrapper">
-                  <div id="loading-gif"></div>
-                </div>
-                <div id="offerwall1"></div>
-              </div>
-            </div>
+.fade-transition.slide-down {
+  transform: translateY(100%);
 
-            <div class="tab-panel" data-panel="timewall">
-              <div class="panel-card">
-                <h3>⏱ TimeWall</h3>
-                <p>Offres sponsorisées avec récompenses rapides.</p>
-                <div id="timewall-container"></div>
-              </div>
-            </div>
+  opacity: 0;
 
-            <div class="tab-panel" data-panel="theoremreach">
-              <div class="panel-card">
-                <h3>🧠 TheoremReach</h3>
-                <p>Sondages intelligents adaptés à ton profil.</p>
-                <div id="theoremecontainer"></div>
-              </div>
-            </div>
+  pointer-events: none;
+}
 
-            <div class="tab-panel" data-panel="lootably">
-              <div class="panel-card">
-                <h3>🎮 Lootably</h3>
-                <p>Jeux et sondages accessibles à tous.</p>
-                <div id="lootablycontainer"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
+.fade-transition .text {
+  color: white;
 
-      <div id="app-mobile">
-        <div
-          style="padding: 0 20px; width: 100%; text-align: center"
-          id="presentation"
-        >
-          <h4>
-            Cliquez sur un partenaire pour lancer les offres et commencer à
-            gagner des R$.
-          </h4>
-        </div>
-        <!-- GRID VIEW -->
-        <p class="offers_pres">🎮 Offres & Jeux</p>
-        <p class="offers_desc">
-          Complétez des offres ou jouez pour gagner rapidement.
-        </p>
-        <div class="offers-grid">
-          <div class="offer-card" data-offer="timewall">
-            <img src="../img/Timewall.png" />
-            <span>TimeWall</span>
-          </div>
+  font-size: clamp(20px, 4vw, 32px);
 
-          <div class="offer-card" data-offer="theorem">
-            <img src="../img/theoremereach_logo.png" />
-            <span>TheoremReach</span>
-          </div>
-          <div class="offer-card" data-offer="lootably">
-            <img src="../img/lootably.jpg" />
-            <span>Lootably</span>
-          </div>
-        </div>
-        <p class="offers_pres">📊 Sondages</p>
-        <p class="offers_desc">
-          Répondez à des enquêtes adaptées à votre profil.
-        </p>
+  font-weight: 600;
 
-        <div class="offers-grid">
-          <div class="offer-card" data-offer="cpx">
-            <img src="../img/cpx.jpg" />
-            <span>CPX Research</span>
-          </div>
-        </div>
+  letter-spacing: 0.5px;
+}
 
-        <p class="offers_pres">📱 Réseaux sociaux</p>
-        <p class="offers_desc">
-          Rejoignez nous sur les réseaux sociaux contre quelques R$.
-        </p>
+#image {
+  width: clamp(34px, 6vw, 46px);
 
-        <div id="medias-grid">
-          <div class="media_card">
-            <a
-              href="https://youtube.com/@bloxrbx00"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><img
-                src="../img/youtube.png"
-                alt="YouTube"
-                class="media_img"
-                data-link="youtube"
-            /></a>
-          </div>
+  z-index: 2;
+}
 
-          <div class="media_card">
-            <a
-              href="https://discord.gg/QQMRtfBXpq"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><img
-                src="../img/discordlogo.png"
-                alt="Discord"
-                class="media_img"
-                data-link="discord"
-            /></a>
-          </div>
+/* ===================== */
+/* HEADER                */
+/* ===================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: clamp(10px, 2.5vw, 15px);
+  padding-bottom: clamp(10px, 2.5vw, 15px);
+  padding-left: 20px;
+  padding-right: 20px;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  flex-wrap: nowrap; /* pour mobile */
+}
 
-          <div class="media_card">
-            <a
-              href="https://www.instagram.com/bloxrbx/"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><img
-                src="../img/Instagram.png"
-                alt="Instagram"
-                class="media_img"
-                data-link="instagram"
-            /></a>
-          </div>
+header.scrolled {
+  background: rgba(2, 6, 23, 0.85); /* plus sombre */
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
 
-          <div class="media_card">
-            <a
-              href="https://www.tiktok.com/@bloxrbx.fr"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><img
-                src="../img/TikTok.png"
-                alt="TikTok"
-                class="media_img"
-                data-link="tiktok"
-            /></a>
-          </div>
-        </div>
+/* ======= HEADER SHADOW ======= */
+.header-shadow {
+  position: relative;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
+  z-index: 2;
+}
 
-        <!-- VIEWER (IMPORTANT MANQUE CHEZ TOI) -->
-        <div id="offer-viewer-page" class="hidden">
-          <div id="viewer-topbar">
-            <button id="back-btn">Retour</button>
-            <button id="open-btn">Ouvrir</button>
-          </div>
+/* LEFT : logo + solde */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 15px);
+}
 
-          <div id="iframe-container"></div>
-        </div>
-      </div>
+.header-left img {
+  width: clamp(32px, 6vw, 45px);
+  height: auto;
+  display: flex;
+}
 
-      <div class="notifications-wrapper">
-        <button
-          id="notificationsButton"
-          class="notifications-button"
-          type="button"
-          aria-label="Afficher les notifications"
-          aria-controls="notificationsPanel"
-          aria-expanded="false"
-        >
-          <span aria-hidden="true">🔔</span>
-          <span id="notificationsBadge" class="notifications-badge" hidden
-            >1</span
-          >
-        </button>
+.minisolde-box {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: #052e16;
+  padding: clamp(6px, 1.7vw, 12px) clamp(6px, 1.8vw, 12px);
+  border-radius: 100px;
+  border: #3dff5d31 2px solid;
+  color: #ffea00;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+  gap: 5px;
+  box-shadow:
+    0 10px 30px rgba(0, 255, 106, 0.4),
+    inset 0 1px rgba(2, 23, 139, 0.03);
+}
 
-        <section
-          id="notificationsPanel"
-          class="notifications-panel"
-          aria-labelledby="notificationsTitle"
-          hidden
-        >
-          <header class="notifications-header">
-            <div>
-              <h2 id="notificationsTitle">Notifications</h2>
-              <p>Retrouve ici les dernières nouvelles de ton compte.</p>
-            </div>
+.solde-box {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: #052e16;
+  padding: clamp(4px, 1.5vw, 8px) clamp(8px, 2vw, 14px);
+  border-radius: 10px;
+  border: #3dff5d31 2px solid;
+  color: #ffea00;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow:
+    0 10px 30px rgba(0, 255, 106, 0.4),
+    inset 0 1px rgba(2, 23, 139, 0.03);
+}
 
-            <button
-              id="closeNotificationsButton"
-              class="notifications-close"
-              type="button"
-              aria-label="Fermer les notifications"
-            >
-              &times;
-            </button>
-          </header>
+/* TITRE CENTRÉ DANS LE FLEX */
+.header-title {
+  flex: 1; /* prend tout l’espace disponible */
+  text-align: center;
+  font-size: clamp(18px, 4vw, 25px);
+  font-weight: bold;
+  color: #2b6ac9;
+  white-space: nowrap; /* empêche le retour à la ligne */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-          <div id="notifications" class="notifications-list"></div>
-        </section>
-      </div>
+/* NAVIGATION */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: clamp(10px, 3vw, 20px);
+  padding: 0;
+  margin: 0;
+}
 
-      <!-- TRANSITION -->
-      <div class="separator" style="visibility: hidden"></div>
-      <div class="separator hub-fade"></div>
-      <!-- SCRIPT reach ET FIREBASE -->
-      <script src="https://code.jquery.com/jquery-3.2.1.min.js" defer></script>
-      <script
-        src="https://s3.us-east-1.amazonaws.com/cdn.theoremreach/v3/theorem_reach.min.js"
-        defer
-      ></script>
-      <script
-        src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"
-        defer
-      ></script>
-      <script
-        src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"
-        defer
-      ></script>
-      <script
-        src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"
-        defer
-      ></script>
-      <script
-        src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.5/purify.min.js"
-        defer
-      ></script>
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: color 0.3s;
+}
 
-      <!-- Scripts déférés -->
-      <script src="../JS/Server.js" defer></script>
-      <script src="../JS/Animation.js" defer></script>
-      <script src="../JS/SysRbx.js" defer></script>
-      <script src="../JS/Offres.js" defer></script>
+nav ul li a:hover,
+nav ul li a.active {
+  color: #ffea00;
+}
 
-      <div id="Block" class="hub-fade">
-        <!-- COLONNE GAUCHE -->
-        <div class="side">
-          <img src="../img/BloxImg.png" alt="BloxRobuxLogo" />
-        </div>
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  header {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
 
-        <!-- COLONNE CENTRALE -->
-        <div id="BlockBottom">
-          <div class="infos">
-            <div class="col">
-              <h2>A propos de nous</h2>
-              <ul>
-                <li><a href="Bio">Biographie du site</a></li>
-                <li><a href="Security">Paiements sécurisés</a></li>
-                <li><a href="Support">Support</a></li>
-                <li>
-                  <a
-                    href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@bloxrbx.fr"
-                    >Nous contacter</a
-                  >
-                </li>
-              </ul>
-            </div>
+  .header-title {
+    font-size: clamp(16px, 5vw, 22px);
+  }
 
-            <div class="col">
-              <h2>Mentions légales</h2>
-              <ul>
-                <li><a href="../Legal/CGU">Conditions d'utilisations</a></li>
-                <li><a href="../Legal/PCF">Politique de confidentialité</a></li>
-              </ul>
-            </div>
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(5px, 3vw, 10px);
+  }
+}
 
-            <div class="col">
-              <h2>Réseaux sociaux</h2>
-              <ul>
-                <li>
-                  <a
-                    href="https://discord.gg/QQMRtfBXpq"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Discord</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://youtube.com/@bloxrbx00"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >YouTube</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.instagram.com/bloxrbx/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Instagram</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.tiktok.com/@bloxrbx.fr"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >TikTok</a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+@media (max-width: 480px) {
+  .header-title {
+    font-size: clamp(14px, 5vw, 18px);
+  }
 
-        <!-- COLONNE DROITE VIDE -->
-        <div class="side empty"></div>
-      </div>
-    </div>
-  </body>
-</html>
+  nav ul {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+#Block {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: linear-gradient(135deg, #0e1f4180, #132b5c80);
+
+  padding: 3rem 5%;
+
+  border-top: 4px solid rgb(27, 59, 201);
+  overflow: hidden;
+}
+
+/* lumière floue derrière */
+
+#Block::before {
+  content: "";
+
+  position: absolute;
+
+  width: 400px;
+  height: 400px;
+
+  background: rgba(27, 59, 201, 0.15);
+
+  border-radius: 50%;
+
+  filter: blur(80px);
+
+  top: -150px;
+  left: -100px;
+  will-change: transform;
+  animation: moveGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes moveGlow {
+  from {
+    transform: translateX(0px) translateY(0px);
+  }
+
+  to {
+    transform: translateX(100px) translateY(50px);
+  }
+}
+
+/* COLONNES LATÉRALES */
+
+.side {
+  width: 180px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+/* LOGO */
+
+.side img {
+  width: clamp(80px, 8vw, 130px);
+  height: clamp(80px, 8vw, 130px);
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 4px solid rgb(27, 59, 201);
+
+  background-color: #1f1f1f;
+}
+
+/* CENTRE */
+
+#BlockBottom {
+  flex: 1;
+
+  display: flex;
+  justify-content: center;
+}
+
+/* CONTENU */
+
+.infos {
+  display: flex;
+  gap: 5rem;
+
+  text-align: left;
+}
+
+.col {
+  padding: 1rem;
+
+  border-radius: 15px;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.col:hover {
+  transform: translateY(-5px);
+
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* COLONNES */
+
+.col h2 {
+  color: white;
+
+  margin-bottom: 1rem;
+
+  font-size: clamp(18px, 2vw, 24px);
+}
+
+.col ul {
+  list-style: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+.col ul li {
+  margin-bottom: 10px;
+}
+
+/* LIENS */
+
+.col ul li a {
+  color: #c8d4ff;
+
+  text-decoration: none;
+
+  transition: 0.3s ease;
+
+  position: relative;
+}
+
+.col ul li a:hover {
+  color: white;
+
+  padding-left: 5px;
+}
+/* trait animé */
+
+.col ul li a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -3px;
+
+  width: 0%;
+  height: 2px;
+
+  background: rgb(27, 59, 201);
+
+  transition: width 0.3s ease;
+}
+
+.col ul li a:hover::after {
+  width: 100%;
+}
+
+.col ul li a:hover {
+  color: white;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+  #Block {
+    flex-direction: column;
+
+    gap: 3rem;
+  }
+
+  .side.empty {
+    display: none;
+  }
+
+  .infos {
+    flex-direction: column;
+
+    text-align: center;
+
+    gap: 2rem;
+  }
+}
+
+.offers-header {
+  text-align: center;
+  margin-bottom: 25px;
+  backdrop-filter: blur(12px);
+  background: linear-gradient(
+    145deg,
+    rgba(3, 18, 58, 0.377),
+    rgba(17, 62, 177, 0.377)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 67vw;
+  padding: 10px;
+  border-radius: 14px;
+}
+
+.offers-header-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.offers-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.offers-header p {
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* Tabs version moderne */
+.offers-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 42px;
+  flex-wrap: wrap;
+}
+
+.offers-tabs-sous-container {
+  display: flex;
+  justify-content: center;
+}
+
+.offers-tabs-container {
+  display: flex;
+  justify-content: center;
+  gap: 42px;
+  flex-wrap: wrap;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.089)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 67vw;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.tab-btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(20, 20, 40, 0.7);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.25s;
+  backdrop-filter: blur(10px);
+}
+
+.tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-btn-icon {
+  width: 100px;
+  height: 100px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.tab-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(60, 60, 120, 0.5);
+}
+
+.tab-btn.active {
+  background: #5b5cff;
+  box-shadow: 0 0 20px rgba(91, 92, 255, 0.5);
+}
+
+/* Panels */
+.offers-content {
+  display: flex;
+  justify-content: center;
+}
+
+.tab-panel {
+  display: none;
+  width: 100%;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Card contenu */
+.panel-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+}
+
+.panel-card h3 {
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.panel-card p {
+  margin-bottom: 15px;
+  color: #bbb;
+  font-size: 14px;
+}
+
+/* TABS */
+.tab-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+
+  background: rgba(255, 255, 255, 0.05);
+  color: #ccc;
+  font-weight: 600;
+
+  transition: all 0.25s ease;
+}
+
+.tab-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+  box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* PANELS */
+.tab-panel {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+.tab-panel.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TEXTE */
+.offers-subtitle {
+  text-align: center;
+  color: #9ca3af;
+  margin-bottom: 20px;
+}
+
+/* CONTENU */
+.offers-content {
+  position: relative;
+  border-radius: 16px;
+  padding: 20px;
+
+  background: rgba(20, 20, 35, 0.7);
+  backdrop-filter: blur(15px);
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* PANELS */
+.offer-panel {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.offer-panel.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* IFRAME STYLE */
+.offer-panel iframe,
+#offerwall1,
+#lootablycontainer,
+#revtoocontainer,
+#timewall-container {
+  width: 100%;
+  min-height: 70vh;
+  border-radius: 12px;
+  border: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#disconnect {
+  text-align: center;
+  background: linear-gradient(#5146b3, #2c4fb1);
+  position: absolute;
+  height: 100vh;
+  width: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5%;
+}
+
+#disconnect h1 {
+  font-size: clamp(21px, 4vw, 44px);
+}
+
+#disconnect h2 {
+  font-size: clamp(15px, 2vw, 28px);
+}
+
+#disconnect a {
+  width: auto !important;
+  max-width: 100%;
+  min-width: 220px;
+
+  white-space: nowrap;
+
+  text-decoration: none;
+
+  padding: 0.6em 1.4em;
+  font-size: 1rem;
+  font-weight: bold;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(#44d87d, #11e6b0);
+  color: rgb(56, 56, 56);
+  border-radius: 8px;
+  transform: scale(1);
+  transition: transform 0.3s ease;
+}
+
+#disconnect a:hover {
+  transform: scale(0.9);
+}
+
+#disconnect a:active {
+  transform: scale(1);
+}
+
+.separator {
+  width: 100%;
+  height: 2px;
+  background-color: #ddd;
+  margin: 20px 0;
+}
+
+/* ===================== */
+/* INFORMATIONS           */
+/* ===================== */
+
+.informations {
+  max-width: 90%;
+  margin: 0 auto 20px auto;
+  color: #ddd;
+  font-size: clamp(14px, 3vw, 20px);
+}
+
+.informations img {
+  height: 90px;
+}
+
+.informations a {
+  color: #009bf9;
+  text-decoration: underline;
+}
+
+#lootablycontainer,
+#offerwall1,
+#theoremecontainer,
+#revtoocontainer,
+#timewall-container {
+  width: 100%;
+  min-height: 70vh;
+  border: none;
+}
+
+.cta-start {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+#start-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #052e16;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(34, 197, 94, 0.5);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#start-btn:hover {
+  transform: scale(1.05);
+}
+
+#start-btn:active {
+  transform: scale(0.95);
+}
+
+.offers-tip {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #facc15;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.navigation {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+
+  display: flex;
+  justify-content: flex-end;
+
+  background: rgba(2, 6, 23, 0.55);
+
+  backdrop-filter: blur(4px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.45s ease,
+    visibility 0.45s ease;
+}
+
+/* état ouvert */
+.navigation.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* panneau */
+.navigation > div {
+  position: relative;
+
+  width: 100%;
+  max-width: 88px;
+  height: 100vh;
+
+  padding: 28px 18px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(30, 41, 59, 0.96),
+    rgba(15, 23, 42, 0.98)
+  );
+
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    -20px 0 60px rgba(0, 0, 0, 0.45),
+    inset 1px 0 rgba(255, 255, 255, 0.05);
+
+  backdrop-filter: blur(18px);
+
+  overflow: hidden;
+
+  transform: translateX(30px);
+
+  transition:
+    max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease;
+}
+
+/* animation entrée */
+.navigation.active > div {
+  transform: translateX(0);
+}
+
+/* panneau déployé */
+.navigation > div.active {
+  max-width: 280px;
+}
+
+/* effet lumière subtil */
+.navigation > div::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    transparent 35%
+  );
+
+  pointer-events: none;
+}
+
+/* menu */
+.nave {
+  list-style: none;
+
+  width: 100%;
+
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* items */
+.nave li {
+  width: 100%;
+}
+
+.nave li {
+  opacity: 0;
+  transform: translateX(20px);
+  animation: navItem 0.5s forwards;
+}
+
+.nave li:nth-child(1) {
+  animation-delay: 0.08s;
+}
+.nave li:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.nave li:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.nave li:nth-child(4) {
+  animation-delay: 0.26s;
+}
+
+@keyframes navItem {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* liens */
+.nave a {
+  position: relative;
+
+  width: 100%;
+
+  padding: 14px 16px;
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  font-weight: 500;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+/* hover moderne */
+.nave a:hover {
+  background: rgba(255, 255, 255, 0.08);
+
+  color: white;
+
+  transform: translateX(4px);
+}
+
+/* item actif */
+.nave a.active {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.95),
+    rgba(59, 130, 246, 0.9)
+  );
+
+  color: white;
+
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.25);
+}
+
+/* icône rotation */
+#barres {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#barres.rotated {
+  transform: rotate(180deg);
+}
+
+.logo img {
+  height: 50px;
+}
+
+.logo2 img {
+  height: 48px;
+
+  padding: 10px;
+
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.logo2 img:hover {
+  cursor: pointer;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.logo2 {
+  display: flex;
+}
+
+#logo2 {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.nave li a::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.18),
+    rgba(99, 102, 241, 0.14)
+  );
+
+  opacity: 0;
+
+  transition: opacity 0.25s ease;
+}
+
+.nave li a:hover::before {
+  opacity: 1;
+}
+
+.nave li a:hover {
+  color: white;
+
+  transform: translateX(4px);
+}
+
+.nave li a {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  width: 100%;
+
+  padding: 14px 16px;
+
+  border-radius: 16px;
+
+  text-decoration: none;
+
+  color: #dbe4ff;
+
+  font-weight: 600;
+
+  overflow: hidden;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.nave li a:hover {
+  color: #ffea00;
+}
+
+#sous-container-wrapper {
+  height: 40vh; /* ou le conteneur */
+  margin: 0;
+  display: flex;
+  justify-content: center; /* centre horizontalement */
+  align-items: center; /* centre verticalement */
+}
+
+#loading-gif {
+  align-self: center;
+  width: 52px;
+  height: 52px;
+
+  border: 5px solid rgba(59, 130, 246, 0.15);
+  border-top-color: #3b82f6;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.35);
+}
+
+.loadimg {
+  align-self: center;
+  width: 52px;
+  height: 52px;
+
+  border: 5px solid rgba(59, 130, 246, 0.15);
+  border-top-color: #3b82f6;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.35);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#boost-banner {
+  background: linear-gradient(90deg, #facc15, #f59e0b);
+  color: #000;
+  font-weight: bold;
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 0 0 10px 10px;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9997;
+  animation: pulse 1.5s infinite;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
+
+#boost-banner img {
+  height: 20px;
+  width: 20px;
+  cursor: pointer;
+}
+
+.trust-text {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+
+/* Fond semi-transparent */
+#notifbackgroundwin {
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 1vh 1vw; /* pour que le contenu ne touche pas les bords sur petits écrans */
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* Notification principale */
+.notif {
+  height: 100%;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 5%;
+  color: #fff;
+  font-family: "Segoe UI", sans-serif;
+  text-align: center;
+  overflow-y: auto; /* scroll si le contenu dépasse */
+  padding: 2vh 2vw;
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+
+/* Image responsive */
+#notifwin img {
+  height: 15vh;
+  max-height: 120px;
+  width: auto;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+#notifwin img:hover {
+  transform: scale(1.1);
+}
+
+/* Animation entrée/sortie */
+#notifbackgroundwin.show {
+  opacity: 1;
+}
+
+#sous-notifbackground.show {
+  transform: translateY(0);
+}
+
+/* Texte */
+.notif p {
+  margin: 0;
+  font-size: 2vh;
+  word-wrap: break-word;
+}
+
+/* Boutons */
+.notif button {
+  background: #ffcc00;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5em 1em;
+  cursor: pointer;
+  font-weight: bold;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+  transform: scale(1);
+  min-width: 100px;
+}
+
+.notif button:hover {
+  transform: scale(0.95);
+  background: #e6b800;
+}
+
+.notif button:active {
+  transform: scale(1);
+}
+
+/* Sous notification (conteneur) */
+#sous-notifbackground {
+  position: relative;
+  width: 80%;
+  max-width: 500px;
+  min-width: 250px;
+  background: linear-gradient(145deg, #202020, #404040);
+  border: 2px solid #181818;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  padding: 2vh 2vw;
+  color: #fff;
+  font-family: "Segoe UI", sans-serif;
+  text-align: center;
+  box-sizing: border-box;
+  transform: translateY(-50px);
+  transition: transform 1s ease;
+}
+
+#closenotif2 {
+  position: absolute; /* position absolue dans le conteneur parent */
+  left: 10px; /* force à gauche */
+  top: 10px; /* légèrement en haut */
+  height: 4vh;
+  max-height: 40px;
+  cursor: pointer;
+  z-index: 10; /* au-dessus du contenu */
+}
+
+#message-dis-container {
+  display: none; /* géré par ton JS existant, probablement passé en "flex" */
+  align-items: stretch;
+  justify-content: center;
+  gap: 24px;
+  max-width: 1900px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+#messageDis {
+  width: min(600px, 90%);
+  padding: 16px 20px;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  animation: fadeInMsg 0.4s ease;
+  flex: 1 1 600px;
+  max-width: 600px;
+}
+
+#messageDis h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+#messageDis span {
+  font-size: 13px;
+  color: #b8b8b8;
+}
+
+.message-side-card {
+  flex: 1 1 280px;
+  max-width: 320px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.message-side-card .side-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.message-side-card .side-text strong {
+  display: block;
+  font-size: 14px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.message-side-card .side-text span {
+  font-size: 12.5px;
+  color: #9ca3af;
+  line-height: 1.4;
+}
+
+/* glow décoratif derrière chaque carte, façon offers-container */
+.message-side-card::before {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.5;
+  z-index: -1;
+}
+
+.message-side-left::before {
+  background: rgba(99, 102, 241, 0.25);
+  left: -60px;
+  top: -40px;
+}
+
+.message-side-right::before {
+  background: rgba(0, 255, 200, 0.18);
+  right: -60px;
+  bottom: -40px;
+}
+
+/* sous 1100px : on enlève les cartes latérales, le message reprend toute la priorité */
+@media (max-width: 1100px) {
+  .message-side-card {
+    display: none;
+  }
+  #messageDis {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+/* Animation douce */
+@keyframes fadeInMsg {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#MessgaeDis::-webkit-scrollbar {
+  width: 15px; /* largeur de la scrollbar */
+}
+
+#MessgaeDis::-webkit-scrollbar-track {
+  border-radius: 1rem;
+}
+
+#MessgaeDis::-webkit-scrollbar-thumb {
+  background-color: #555; /* couleur de la barre de défilement */
+  border-radius: 1rem;
+  border: 3px solid #1a1c2b; /* espace autour de la thumb */
+}
+#MessgaeDis::-webkit-scrollbar-thumb:hover {
+  background-color: #888; /* couleur au survol */
+}
+
+#discontexte {
+  white-space: pre-line;
+}
+
+/* ===== GRID ===== */
+#offers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 16px;
+}
+
+#medias-show {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  margin: 0 auto;
+}
+
+#medias-show,
+#medias-grid {
+  grid-template-columns: repeat(4, 1fr);
+  display: grid;
+}
+
+#medias-grid img {
+  cursor: pointer;
+}
+
+/* petit + pour écrans un peu plus larges */
+@media (min-width: 380px) {
+  #offers-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== CARD ===== */
+.offer-card {
+  position: relative;
+
+  background: linear-gradient(160deg, #1f2233, #11121a);
+  border-radius: 18px;
+  padding: 16px 12px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  cursor: pointer;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  /* glow léger */
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 rgba(255, 255, 255, 0);
+
+  transition: all 0.25s ease;
+}
+.media_card {
+  transition: all 0.25s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== IMAGE ===== */
+.media_img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 10px;
+
+  transition: transform 0.25s ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+.Desk_media_img {
+  max-width: 200px;
+  max-height: 190px;
+  width: 90%;
+  height: 90%;
+  border-radius: 10px;
+
+  transition: transform 0.25s ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+.offer-card img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border-radius: 10px;
+
+  transition: transform 0.25s ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+/* ===== TEXTE ===== */
+.media_card,
+.offer-card span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+  letter-spacing: 0.3px;
+}
+
+/* ===== HOVER ===== */
+.offer-card:hover {
+  transform: translateY(-5px) scale(1.02);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(115, 99, 255, 0.25);
+}
+
+.media_card:hover img,
+.offer-card:hover img {
+  transform: scale(1.1);
+}
+
+/* ===== CLICK ===== */
+.media_card:active,
+.offer-card:active {
+  transform: scale(0.95);
+}
+
+/* ===== ACTIVE ===== */
+.offer-card.active {
+  border: 1.5px solid #7363ff;
+
+  box-shadow:
+    0 0 20px rgba(115, 99, 255, 0.6),
+    0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* ===== BADGE ===== */
+.offer-card::after {
+  content: "🔥";
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.offer-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.offer-card:hover::before {
+  opacity: 1;
+}
+
+/* ===== GRID ===== */
+.offers-grid {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+}
+
+/* ===== MOBILE OPTI ===== */
+@media (max-width: 460px) {
+  .offers-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .offer-card {
+    padding: 12px 8px;
+    border-radius: 16px;
+  }
+
+  .offer-card img {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.offers_pres {
+  margin: 22px 14px 8px;
+
+  font-size: 15px;
+  font-weight: 700;
+  color: #f1f5f9;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* petite ligne stylée à droite */
+.offers_pres::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+
+  background: linear-gradient(to right, rgba(115, 99, 255, 0.6), transparent);
+}
+
+/* sous-texte (optionnel) */
+.offers_desc {
+  margin: 0 14px 10px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* ===== POSITION FIX ===== */
+.offer-card {
+  position: relative;
+}
+
+#offer-viewer-page {
+  position: relative;
+  inset: 0;
+  background: #0b0b0b;
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+}
+
+#offer-viewer-page.hidden {
+  display: none;
+}
+
+#iframe-container {
+  flex: 1;
+}
+
+#viewer-topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background: #111;
+}
+
+#viewer-topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Base bouton */
+#viewer-topbar button {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  transition: all 0.2s ease;
+}
+
+/* Bouton retour */
+#back-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e5e7eb;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#back-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Bouton ouvrir */
+#open-btn {
+  background: linear-gradient(135deg, #7363ff, #4f46e5);
+  color: white;
+  box-shadow: 0 5px 15px rgba(115, 99, 255, 0.4);
+}
+
+#open-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(115, 99, 255, 0.6);
+}
+
+/* Click effect */
+#viewer-topbar button:active {
+  transform: scale(0.96);
+}
+
+.page-wrap {
+  max-width: 1900px; /* au lieu de 1300px */
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+#deskmedia-grid {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  border-radius: 14px;
+  align-items: center;
+  backdrop-filter: blur(12px);
+  width: 67vw;
+  margin-bottom: 25px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.089)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 20vh;
+  padding: 20px 20px;
+  overflow-x: auto;
+}
+
+.deskmedia-grid-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+#medias-show {
+  display: grid;
+  grid-template-columns: repeat(
+    4,
+    minmax(180px, 260px)
+  ); /* taille plafonnée par colonne */
+  gap: 28px;
+  justify-content: start; /* centre la grille au lieu de l'étirer */
+  width: 100%;
+}
+
+#deskmedia-grid::-webkit-scrollbar {
+  width: 8px; /* largeur de la scrollbar */
+}
+
+#deskmedia-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#deskmedia-grid::-webkit-scrollbar-thumb {
+  background: rgba(5, 7, 134, 0.541);
+  border-radius: 10px;
+}
+
+#deskmedia-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(38, 10, 161, 0.692);
+}
+
+.Desk_media_img {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.offers-container {
+  max-width: 100%;
+  margin: 0 auto 20px auto;
+  padding: 20px 20px;
+}
+
+.informations {
+  max-width: 100%;
+}
+
+/* ====== MODE MUR D'OFFRES IMMERSIF ====== */
+
+.hub-fade {
+  max-height: 2000px;
+  overflow: hidden;
+  transition:
+    opacity 0.4s ease,
+    max-height 0.5s ease,
+    margin 0.5s ease,
+    padding 0.5s ease;
+}
+
+body.offerwall-mode .hub-fade {
+  opacity: 0;
+  max-height: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none;
+}
+
+/* léger réajustement visuel du bandeau des tabs en mode immersif */
+body.offerwall-mode .offers-container:first-of-type {
+  padding-top: 28px;
+  padding-bottom: 12px;
+}
+
+/* Le mur d'offres : caché par défaut, prêt à glisser depuis le bas */
+.offerwall-page-main {
+  display: none;
+  opacity: 0;
+  transform: translateY(60px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.offerwall-page-main.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bouton retour */
+.offerwall-back-btn {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e5e7eb;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: none;
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.offerwall-back-btn.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.offerwall-back-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(-3px);
+}
+
+.notifications-wrapper {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 5000;
+  font-family: Arial, sans-serif;
+}
+
+.notifications-button {
+  position: relative;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid #34343c;
+  border-radius: 50%;
+  background: #18181b;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1.3rem;
+  box-shadow: 0 6px 20px #0004;
+}
+
+.notifications-button:hover {
+  background: #292930;
+}
+
+.notifications-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  place-items: center;
+  border: 2px solid #18181b;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.notifications-panel[hidden],
+.notifications-badge[hidden] {
+  display: none !important;
+}
+
+.notifications-panel {
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  display: flex;
+  width: min(390px, calc(100vw - 32px));
+  max-height: min(620px, calc(100vh - 100px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #34343c;
+  border-radius: 16px;
+  background: #18181b;
+  color: #f4f4f5;
+  box-shadow: 0 16px 48px #0008;
+}
+
+.notifications-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  border-bottom: 1px solid #34343c;
+}
+
+.notifications-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.notifications-header p {
+  margin: 6px 0 0;
+  color: #a1a1aa;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.notifications-close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #a1a1aa;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.notifications-close:hover {
+  background: #2a2a31;
+  color: #fff;
+}
+
+.notifications-list {
+  display: flex;
+  min-height: 80px;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 14px;
+  overscroll-behavior: contain;
+}
+
+.notification {
+  padding: 14px;
+  border: 1px solid #34343c;
+  border-radius: 12px;
+  background: #222228;
+}
+
+.notification--unread {
+  border-color: #6366f1;
+  background: linear-gradient(135deg, #29283b, #222228 65%);
+}
+
+.notification__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.notification__title {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.notification__type {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #3730a3;
+  color: #e0e7ff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.notification__message {
+  margin: 0;
+  color: #d4d4d8;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.notification__date {
+  display: block;
+  margin-top: 10px;
+  color: #a1a1aa;
+  font-size: 0.75rem;
+}
+
+.notifications-empty {
+  margin: 0;
+  padding: 28px 16px;
+  color: #a1a1aa;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.notification__link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #3730a3;
+  color: #e0e7ff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.notification__link:hover {
+  background: #4338ca;
+}
+
+.notification__read-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 6px 10px;
+  border: 1px solid #4b5563;
+  border-radius: 8px;
+  background: #2a2a31;
+  color: #d4d4d8;
+  box-shadow: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.notification .notification__read-button:hover {
+  transform: none;
+  border-color: #6366f1;
+  background: #3730a3;
+  color: #fff;
+  box-shadow: none;
+}
+
+.notification__read-button:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .notifications-wrapper {
+    top: auto;
+    right: 12px;
+  }
+
+  .notifications-panel {
+    position: fixed;
+    top: auto;
+    right: 12px;
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 90px);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .modal {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .modal h3 {
+    font-size: 1.05rem;
+  }
+}
+
+/* Responsive mobile */
+@media (max-width: 460px) {
+  #viewer-topbar button {
+    font-size: 13px;
+    padding: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notif {
+    max-width: 95%;
+    gap: 3%;
+  }
+
+  #notifwin img {
+    height: 10vh;
+    max-height: 80px;
+  }
+
+  .notif p {
+    font-size: 1.8vh;
+  }
+
+  #sous-notifbackground {
+    width: 95%;
+    padding: 1vh 2vw;
+  }
+  #boost-banner {
+    font-size: 0.5rem;
+  }
+
+  #boost-banner img {
+    height: 10px;
+    width: 10px;
+  }
+}
+
+/* Desktop large */
+@media (min-width: 1200px) {
+  #boost-banner {
+    font-size: 1.4rem;
+  }
+  #medias-show {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 1168px) {
+  .offers-wrapper {
+    margin: 20px 14px 60px;
+  }
+  #medias-show {
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .notif {
+    max-width: 90%;
+    gap: 4%;
+  }
+
+  #notifwin img {
+    height: 12vh;
+    max-height: 100px;
+  }
+
+  .notif p {
+    font-size: 2vh;
+  }
+
+  #sous-notifbackground {
+    width: 90%;
+    padding: 1.5vh 2vw;
+  }
+}
+
+@media (min-width: 461px) {
+  #app-desktop {
+    display: block;
+  }
+
+  #app-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 460px) {
+  #app-desktop {
+    display: none;
+  }
+
+  #app-mobile {
+    display: block;
+  }
+}
+@media (max-width: 700px) {
+  .title-container h1 {
+    text-align: center;
+  }
+}
+
+/*Timer*/
+
+:root {
+  color-scheme: dark;
+  --cream: #fff8e9;
+  --gold: #f5cc78;
+}
+* {
+  box-sizing: border-box;
+}
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1100px);
+  padding: clamp(34px, 7vw, 64px) clamp(20px, 6vw, 58px) 32px;
+  text-align: center;
+  border: 1px solid #ffffff24;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #ffffff12, #ffffff06);
+  box-shadow:
+    0 24px 80px #06171166,
+    inset 0 1px #ffffff18;
+  backdrop-filter: blur(12px);
+}
+.eyebrow {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.sparkle {
+  padding: 0 7px;
+}
+h1 {
+  margin: 18px 0 10px;
+  font:
+    700 clamp(2rem, 6vw, 3.5rem)/1.1 "" Playfair Display "",
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+.subtitle {
+  margin: 0;
+  color: #e4ecdfbd;
+  font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+}
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 38px 0 24px;
+}
+.time-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 8px 17px;
+  border: 1px solid #ffffff1c;
+  border-radius: 17px;
+  background: #061a153b;
+}
+.number {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 8vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.label {
+  color: #e4ecdfb8;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.message {
+  min-height: 1.5em;
+  margin: 0;
+  color: #e4ecdfbd;
+  font-size: 0.95rem;
+}
+.tree {
+  margin-top: 20px;
+  font-size: 2.3rem;
+  filter: drop-shadow(0 5px 12px #0005);
+  animation: sway 3s ease-in-out infinite;
+}
+footer {
+  margin-top: 10px;
+  color: #e4ecdf7d;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff9 99%, transparent),
+    radial-gradient(1px 1px at 80px 110px, #fff9 99%, transparent),
+    radial-gradient(2px 2px at 150px 70px, #fff8 99%, transparent),
+    radial-gradient(1px 1px at 210px 160px, #fff9 99%, transparent);
+  background-size: 250px 200px;
+  animation: snowfall 16s linear infinite;
+}
+@keyframes snowfall {
+  to {
+    background-position:
+      0 200px,
+      0 200px,
+      0 200px,
+      0 200px;
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@media (max-width: 480px) {
+  .card {
+    padding-top: 38px;
+  }
+  .countdown {
+    gap: 7px;
+    margin-top: 30px;
+  }
+  .time-box {
+    padding: 17px 4px 14px;
+    border-radius: 13px;
+  }
+  .label {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
