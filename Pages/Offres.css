@@ -696,6 +696,8 @@ nav ul li a.active {
 /* IFRAME STYLE */
 .offer-panel iframe,
 #offerwall1,
+#lootablycontainer,
+#revtoocontainer,
 #timewall-container {
   width: 100%;
   min-height: 70vh;
@@ -797,6 +799,7 @@ nav ul li a.active {
 #lootablycontainer,
 #offerwall1,
 #theoremecontainer,
+#revtoocontainer,
 #timewall-container {
   width: 100%;
   min-height: 70vh;
