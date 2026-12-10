@@ -385,7 +385,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
       }
 
-      const { username, RobloxName, firstUsername } = data;
+      const { username, RobloxName } = data;
       RobloxP = RobloxName;
       userN = username;
 
@@ -478,13 +478,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         const medias = document.getElementById("medias-grid");
         const presentation = document.getElementById("presentation");
         const container = document.getElementById("iframe-container");
+        const Footer = document.getElementById("Block");
 
         if (!viewerPage || !grid || !container) return;
 
         currentUrl = url;
 
         container.innerHTML = "";
-        container.appendChild(createIframe(url, { height: "100%" }));
+        container.appendChild(createIframe(url, { height: "1000vh" }));
         presentation.style.display = "none";
         grid.forEach((elements) => {
           elements.style.display = "none";
@@ -497,6 +498,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
         medias.style.display = "none";
         viewerPage.classList.remove("hidden");
+        Footer.style.display = "none";
       }
 
       function closeViewer() {
@@ -507,6 +509,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const medias = document.getElementById("medias-grid");
         const presentation = document.getElementById("presentation");
         const container = document.getElementById("iframe-container");
+        const Footer = document.getElementById("Block");
 
         if (!viewerPage || !grid || !container) return;
 
@@ -524,11 +527,45 @@ document.addEventListener("DOMContentLoaded", async () => {
           elements.style.display = "block";
         });
         medias.style.display = "grid";
+        Footer.style.display = "flex";
       }
 
       /* =========================
    OFFERS LOADERS (DESKTOP)
 ========================= */
+
+      async function getRevTooUrl() {
+        const token = await user.getIdToken();
+        const res = await fetch(`${API_BASE_URL}/REVTOOHASH`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (!res.ok) throw new Error("REVTOO request failed");
+
+        const data = await res.json();
+        return data.url;
+      }
+
+      async function loadRevToo(container) {
+        if (!container) return;
+
+        try {
+          const url = await getRevTooUrl();
+
+          container.innerHTML = "";
+          container.appendChild(
+            createIframe(url.toString(), { allow: "camera; microphone; unload" }),
+          );
+
+          loadinggif?.style && (loadinggif.style.display = "none");
+        } catch (err) {
+          console.error("REVTOO error:", err);
+        }
+      }
 
       async function getCPXUrl() {
         const token = await user.getIdToken();
@@ -615,7 +652,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         container.appendChild(
           createIframe(url.toString(), {
-            allow: "accelerometer; gyroscope; magnetometer; camera; microphone",
+            allow: "accelerometer; gyroscope; magnetometer; camera; microphone; unload;",
           }),
         );
       }
@@ -642,7 +679,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         container.appendChild(
           createIframe(url.toString(), {
-            allow: "accelerometer; gyroscope; magnetometer; camera; microphone; unload; encrypted-media;",
+            allow:
+              "accelerometer; gyroscope; magnetometer; camera; microphone; unload; encrypted-media;",
           }),
         );
       }
@@ -683,6 +721,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             url = await getTheoremUrl();
           } else if (type === "lootably") {
             url = await getLootablyUrl();
+          } else if (type === "revtoo") {
+            url = await getRevTooUrl();
           }
 
           if (url) openViewer(url);
@@ -719,6 +759,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (tabName === "cpx") {
           await loadCPX(document.getElementById("offerwall1"));
+        } else if (tabName === "revtoo") {
+          await loadRevToo(document.getElementById("revtoo-container"));
         } else if (tabName === "timewall") {
           await loadTimeWall(document.getElementById("timewall-container"));
         } else if (tabName === "theoremreach") {
@@ -726,18 +768,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         } else if (tabName === "lootably") {
           await loadLootably(document.getElementById("lootablycontainer"));
         }
-      }
-
-      function activateTab(tabName) {
-        tabs.forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.tab === tabName);
-        });
-        panels.forEach((panel) => {
-          panel.classList.toggle("active", panel.dataset.panel === tabName);
-        });
-
-        // ✅ Charge l'offre seulement quand on clique dessus
-        if (!isMobile()) loadTabOffer(tabName);
       }
 
       /* =========================
@@ -749,25 +779,25 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (mobile === currentMode) return;
         currentMode = mobile;
 
-      function initOffers() {
-        const mobile = isMobile();
+        function initOffers() {
+          const mobile = isMobile();
 
-        if (mobile === currentMode) return;
-        currentMode = mobile;
+          if (mobile === currentMode) return;
+          currentMode = mobile;
 
-        document.querySelectorAll("iframe").forEach((i) => {
-          if (!i.closest(".trustpilot-widget")) {
-            i.remove();
+          document.querySelectorAll("iframe").forEach((i) => {
+            if (!i.closest(".trustpilot-widget")) {
+              i.remove();
+            }
+          });
+          loadedTabs.clear();
+
+          if (mobile) {
+            initMobileOffers();
+          } else {
+            loadDesktopOffers();
           }
-        });
-        loadedTabs.clear();
-
-        if (mobile) {
-          initMobileOffers();
-        } else {
-          loadDesktopOffers();
         }
-      }
         loadedTabs.clear();
 
         if (mobile) {
