@@ -9,8 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const loadingWrapper = document.getElementById("sous-container-wrapper");
 
   const boostBanner = document.getElementById("boost-banner");
-  const boostPercentEl = document.getElementById("boost-percent");
-  const boostClose = document.getElementById("boostclose");
+  const boostPercentEl = document.getElementById("boost-banner");
 
   /* =========================
      LOADING (safe)
@@ -139,8 +138,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (multiplier > 1) {
         const percent = Math.round((multiplier - 1) * 100);
-        boostPercentEl.textContent = percent;
+        boostPercentEl.innerHTML =
+          `🚀 Boost actif ! + ${percent}% de gains sur toutes les offres` +
+          `<img src="../img/close.png" alt="close" id="boostclose" />`;
         boostBanner.style.display = "flex";
+        const boostClose = document.getElementById("boostclose");
+        if (boostClose) {
+          boostClose.addEventListener("click", () => {
+            boostBanner.style.display = "none";
+          });
+        }
       } else {
         boostBanner.style.display = "none";
       }
@@ -151,10 +158,4 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   loadBoost();
-
-  if (boostClose) {
-    boostClose.addEventListener("click", () => {
-      boostBanner.style.display = "none";
-    });
-  }
 });
