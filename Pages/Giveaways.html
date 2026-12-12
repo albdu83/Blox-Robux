@@ -48,17 +48,39 @@
         </div>
       </div>
 
-      <main>
-        <section class="card" id="timer">
-          <h1 id="timer-value">...</h1>
-          <h4>Fin du Giveaway dans...</h4>
-        </section>
-        <section class="card" id="giveaway">
-          <h2 style="text-align: center; padding: 245px 0">Chargement...</h2>
+      <main class="giveaway-page">
+        <!-- Compte à rebours -->
+        <section
+          class="card timer-card"
+          id="timer"
+          aria-labelledby="timer-title"
+        >
+          <h2 id="timer-value" aria-live="off">...</h2>
+          <h2 id="timer-title" class="h2">Fin du Giveaway dans...</h2>
         </section>
 
-        <section class="card" id="last-giveaway">
-          <h2 style="text-align: center; padding: 25px 0">Chargement...</h2>
+        <!-- Giveaway actuel -->
+        <section
+          class="card giveaway-card"
+          id="giveaway"
+          aria-label="Giveaway actuel"
+        >
+          <div class="loading-state" role="status">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <p>Chargement du Giveaway...</p>
+          </div>
+        </section>
+
+        <!-- Dernier Giveaway -->
+        <section
+          class="card last-giveaway-card"
+          id="last-giveaway"
+          aria-label="Dernier Giveaway"
+        >
+          <div class="loading-state" role="status">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <p>Chargement du dernier Giveaway...</p>
+          </div>
         </section>
       </main>
 
