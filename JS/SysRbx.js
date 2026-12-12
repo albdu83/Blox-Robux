@@ -395,7 +395,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function showGainNotification(data, delta) {
-    gainnotif.innerText = `${delta > 0 ? "Bravo ," : "Oh non... "}vous venez de ${delta > 0 ? "gagner" : "perdre"} ${Math.abs(delta)} R$ sur le site !`;
+    gainnotif.innerText = `${delta > 0 ? "Bravo, " : "Oh non... "}vous venez de ${delta > 0 ? "gagner" : "perdre"} ${Math.abs(delta)} R$ sur le site !`;
 
     notifbackgroundwin.style.display = "flex";
     
