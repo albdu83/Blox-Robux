@@ -396,11 +396,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function showGainNotification(data, delta) {
     gainnotif.innerText = `${delta > 0 ? "Bravo ," : "Oh non... "}vous venez de ${delta > 0 ? "gagner" : "perdre"} ${Math.abs(delta)} R$ sur le site !`;
+
     notifbackgroundwin.style.display = "flex";
+    
     // Forcer l'animation
     setTimeout(() => {
-      (notifbackgroundwin.classList.toggle("show"),
-        sousnotifbackground.classList.toggle("show"));
+      (notifbackgroundwin.classList.add("show"),
+        sousnotifbackground.classList.add("show"));
     }, 50);
   }
 
@@ -1019,11 +1021,15 @@ document.addEventListener("DOMContentLoaded", async () => {
           renderBalance();
           renderTransactions();
           renderStock(payload.stock_data?.remaining_solde);
+          closeNotif();
+
           const delta = payload.delta;
 
           if (delta && delta !== 0 && gainnotif) {
             if (userIsActive) {
-              showGainNotification(data, delta);
+              setTimeout(() => {
+                showGainNotification(data, delta);
+              }, 1000);
             } else {
               pendingNotifications.push({ data, delta });
             }
