@@ -35,9 +35,12 @@
               <img id="avatar-roblox" src="../img/default-avatar.png" />
             </a>
           </li>
-          <li><a id="btn-accueil" href="../">Accueil</a></li>
+          <li><a id="btn-Retour" href="../">Accueil</a></li>
+          <li><a id="btn-lb" href="../Stats/Leaderboard">Leaderboard</a></li>
           <li><a id="btn-win" href="../Pages/Offres">Gagner des R$</a></li>
           <li><a id="btn-retrait" href="../Pages/Retraits">Retirer</a></li>
+          <li><a id="btn-profil" href="../Pages/Profil">Profil</a></li>
+          <li><a id="btn-Giveaways" href="../Pages/Giveaways">Giveaways</a></li>
         </ul>
         <div class="loadimg"></div>
       </div>
@@ -82,42 +85,6 @@
       </footer>
     </div>
 
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const barres = document.getElementById("logo3");
-        const btns = document.getElementById("btns");
-        const soldeBox = document.getElementById("solde-box");
-        const navBtns = document.getElementById("btns");
-
-        function handleResponsive() {
-          if (!barres || !navBtns || !soldeBox) return;
-
-          if (window.innerWidth >= 1024) {
-            barres.style.display = "none";
-            navBtns.style.display = "flex";
-            soldeBox.style.display = "flex";
-          } else {
-            barres.style.display = "block";
-            navBtns.style.display = "none";
-            soldeBox.style.display = "none";
-          }
-        }
-
-        handleResponsive();
-        window.addEventListener("resize", handleResponsive);
-
-        const header = document.querySelector("header");
-
-        window.addEventListener("scroll", () => {
-          if (window.scrollY > 50) {
-            header.classList.add("scrolled");
-          } else {
-            header.classList.remove("scrolled");
-          }
-        });
-      });
-    </script>
-
     <script
       src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"
       defer
@@ -135,7 +102,8 @@
       defer
     ></script>
     <script src="../JS/Animation.js" defer></script>
-    <script src="../JS/Server.js" defer></script>
+    <script src="../JS/Init.js" defer></script>
+    <script src="../JS/UI.js" defer></script>
     <script src="../JS/Leaderboard.js" defer></script>
 
     <div id="Block">
