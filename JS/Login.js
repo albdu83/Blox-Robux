@@ -1,3 +1,6 @@
+let loginWidgetId = null;
+let recoverWidgetId = null;
+
 window.onRecaptchaLoad = function () {
   const loginContainer = document.getElementById("recaptcha-login");
   if (loginContainer) {
@@ -23,9 +26,6 @@ function ensureRecoverCaptcha() {
 document.addEventListener("DOMContentLoaded", async () => {
   const { auth, db } = await initFirebase();
   if (!auth || !db) return console.error("Firebase non initialisé");
-
-  let loginWidgetId = null;
-  let recoverWidgetId = null;
 
   function switchView(view) {
     const views = {
@@ -148,10 +148,23 @@ document.addEventListener("DOMContentLoaded", async () => {
               await firebase.auth().signInWithCustomToken(data.token);
               resetUI();
               alert("Connexion réussie ✅");
-              const redirectUrl =
+              const redirectPage =
                 new URLSearchParams(window.location.search).get("redirect") ||
-                "../Pages/Offres";
-              window.location.href = redirectUrl;
+                null;
+              const redirectFolder =
+                new URLSearchParams(window.location.search).get("folder") ||
+                null;
+              let redirectUrl = null;
+              if (redirectPage) {
+                redirectUrl = redirectFolder
+                  ? `../${redirectFolder}/${redirectPage}`
+                  : `../Pages/${redirectPage}`;
+              }
+              if (redirectUrl) {
+                window.location.href = redirectUrl;
+              } else {
+                window.location.href = "../Pages/Offres";
+              }
             } catch (err) {
               console.error(err);
               resetUI();
