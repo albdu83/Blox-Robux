@@ -14,6 +14,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const countmember = document.getElementById("countmember");
   const robuxnumber = document.getElementById("robuxnumber");
   const withdrawsnumber = document.getElementById("withdrawsnumber");
+  const deconnexionbtn = document.getElementById("a");
+  const backbtn = document.getElementById("b");
 
   async function LoadMessage() {
     if (evtSource) evtSource.close();
@@ -199,6 +201,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     observer.observe(robuxnumber);
     observer.observe(countmember);
     observer.observe(withdrawsnumber);
+  }
+
+  if (deconnexionbtn) {
+    deconnexionbtn.addEventListener("click", () => {
+      auth.signOut().then(() => {
+        window.location.reload();
+      });
+    });
+  }
+
+  if (backbtn) {
+    backbtn.addEventListener("click", () => {
+      warn.style.display = "none";
+    });
   }
 
   await LoadMessage();
