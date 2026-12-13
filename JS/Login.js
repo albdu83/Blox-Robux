@@ -1,31 +1,31 @@
+window.onRecaptchaLoad = function () {
+  const loginContainer = document.getElementById("recaptcha-login");
+  if (loginContainer) {
+    loginWidgetId = grecaptcha.render("recaptcha-login", {
+      sitekey: "6LfYrkUsAAAAAP1-Oe9wb5F3u5p67hNg_92-ug-W",
+    });
+  }
+};
+
+function ensureRecoverCaptcha() {
+  const recoverContainer = document.getElementById("recaptcha-recover1");
+  if (
+    recoverContainer &&
+    recoverWidgetId === null &&
+    typeof grecaptcha !== "undefined"
+  ) {
+    recoverWidgetId = grecaptcha.render("recaptcha-recover1", {
+      sitekey: "6LfYrkUsAAAAAP1-Oe9wb5F3u5p67hNg_92-ug-W",
+    });
+  }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   const { auth, db } = await initFirebase();
   if (!auth || !db) return console.error("Firebase non initialisé");
 
   let loginWidgetId = null;
   let recoverWidgetId = null;
-
-  window.onRecaptchaLoad = function () {
-    const loginContainer = document.getElementById("recaptcha-login");
-    if (loginContainer) {
-      loginWidgetId = grecaptcha.render("recaptcha-login", {
-        sitekey: "6LfYrkUsAAAAAP1-Oe9wb5F3u5p67hNg_92-ug-W",
-      });
-    }
-  };
-
-  function ensureRecoverCaptcha() {
-    const recoverContainer = document.getElementById("recaptcha-recover1");
-    if (
-      recoverContainer &&
-      recoverWidgetId === null &&
-      typeof grecaptcha !== "undefined"
-    ) {
-      recoverWidgetId = grecaptcha.render("recaptcha-recover1", {
-        sitekey: "6LfYrkUsAAAAAP1-Oe9wb5F3u5p67hNg_92-ug-W",
-      });
-    }
-  }
 
   function switchView(view) {
     const views = {
@@ -148,7 +148,10 @@ document.addEventListener("DOMContentLoaded", async () => {
               await firebase.auth().signInWithCustomToken(data.token);
               resetUI();
               alert("Connexion réussie ✅");
-              window.location.href = "../Pages/Offres";
+              const redirectUrl =
+                new URLSearchParams(window.location.search).get("redirect") ||
+                "../Pages/Offres";
+              window.location.href = redirectUrl;
             } catch (err) {
               console.error(err);
               resetUI();
