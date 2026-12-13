@@ -191,7 +191,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <span class="section-icon">🎉</span>
         <div>
           <h2>Giveaway en cours</h2>
-          <p>Tente ta chance et remporte des Robux !</p>
+          <p>Tentez votre chance et remporte des Robux !</p>
         </div>
       </div>
 
@@ -239,14 +239,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
           <div class="eligibility-info">
             <strong>
-              ${eligible ? "Tu es éligible !" : "Tu n'es pas encore éligible"}
+              ${eligible ? "Vous êtes éligible !" : "Vous n'êtes pas encore éligible"}
             </strong>
 
             <span>
               ${
                 eligible
-                  ? "Tu remplis les conditions de participation."
-                  : "Remplis les conditions pour pouvoir être éligible."
+                  ? "Vous remplissez les conditions de participation."
+                  : "Remplissez les conditions pour pouvoir être éligible."
               }
             </span>
           </div>
@@ -476,7 +476,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             <h3>Reste à l'affût !</h3>
             <p>
               Aucun Giveaway n'est disponible pour le moment.
-              Reviens prochainement pour tenter de gagner des Robux !
+              Revenez prochainement pour tenter de gagner des Robux !
             </p>
           </div>
         `;
