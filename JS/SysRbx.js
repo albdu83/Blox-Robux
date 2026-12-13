@@ -1021,11 +1021,11 @@ document.addEventListener("DOMContentLoaded", async () => {
           renderBalance();
           renderTransactions();
           renderStock(payload.stock_data?.remaining_solde);
-          closeNotif();
 
           const delta = payload.delta;
 
           if (delta && delta !== 0 && gainnotif) {
+            closeNotif();
             if (userIsActive) {
               setTimeout(() => {
                 showGainNotification(data, delta);
