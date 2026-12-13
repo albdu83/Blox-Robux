@@ -1411,6 +1411,24 @@ body button:active {
   outline-offset: 2px;
 }
 
+#Roles-Container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.role-item {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #4b5563;
+  color: #e5e7eb;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
 @media (max-width: 480px) {
   .notifications-wrapper {
     top: auto;
