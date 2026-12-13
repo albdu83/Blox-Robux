@@ -56,43 +56,45 @@
       </div>
     </div>
 
-    <div id="Page">
-      <h1>📊 Leaderboard de BloxR$</h1>
+    <div id="body">
+      <div id="Page">
+        <h1>📊 Leaderboard de BloxR$</h1>
 
-      <div id="leaderboard-top3">
-        <span id="top1" class="top-player">
-          <div class="rank">🏆 Top 1</div>
-          <div class="username">Chargement...</div>
-          <div class="robux">0 R$</div>
-        </span>
-        <span id="top2" class="top-player">
-          <div class="rank">🥈 Top 2</div>
-          <div class="username">Chargement...</div>
-          <div class="robux">0 R$</div>
-        </span>
-        <span id="top3" class="top-player">
-          <div class="rank">🥉 Top 3</div>
-          <div class="username">Chargement...</div>
-          <div class="robux">0 R$</div>
-        </span>
+        <div id="leaderboard-top3">
+          <span id="top1" class="top-player">
+            <div class="rank">🏆 Top 1</div>
+            <div class="username">Chargement...</div>
+            <div class="robux">0 R$</div>
+          </span>
+          <span id="top2" class="top-player">
+            <div class="rank">🥈 Top 2</div>
+            <div class="username">Chargement...</div>
+            <div class="robux">0 R$</div>
+          </span>
+          <span id="top3" class="top-player">
+            <div class="rank">🥉 Top 3</div>
+            <div class="username">Chargement...</div>
+            <div class="robux">0 R$</div>
+          </span>
+        </div>
+
+        <div id="leaderboard">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Rang</th>
+                <th>Nom d'utilisateur</th>
+                <th>R$ gagnés</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+
+        <footer>
+          <p>Blox R$ - Leaderboard actif</p>
+        </footer>
       </div>
-
-      <div id="leaderboard">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Rang</th>
-              <th>Nom d'utilisateur</th>
-              <th>R$ gagnés</th>
-            </tr>
-          </thead>
-          <tbody id="leaderboard-body"></tbody>
-        </table>
-      </div>
-
-      <footer>
-        <p>Blox R$ - Leaderboard actif</p>
-      </footer>
     </div>
 
     <script
