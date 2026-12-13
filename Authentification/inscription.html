@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Connexion - Blox R$</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Inscription - Blox R$</title>
+    <link rel="stylesheet" href="style2.css" />
     <link rel="icon" href="../img/Bloxlogo.png" type="image/x-icon" />
   </head>
   <body>
@@ -13,208 +13,106 @@
       <div class="text" id="text-chargement">Chargement...</div>
     </div>
 
-    <!-- ═══════════ VUE 1 : CONNEXION ═══════════ -->
-    <form id="form-connexion">
-      <h4><span style="color: white">Connexion</span></h4>
-      <h2><span style="color: #dec2c2">Se connecter à Blox R$ !</span></h2>
-      <hr />
-      <div class="user-field">
-        <label for="loginUsername"
-          ><span style="color: white">Nom d'utilisateur :</span></label
-        >
+    <form id="form-inscription">
+      <h4>Inscription</h4>
+      <h2>S'inscrire à Blox R$ !</h2>
+
+      <!-- Username -->
+      <div class="password-field">
+        <label for="username">Nom d'utilisateur</label>
         <input
           type="text"
-          id="loginUsername"
-          name="loginUsername"
+          id="username"
+          name="username"
           required
-          autocomplete="username"
-          placeholder="Nom d'utilisateur"
+          placeholder="Créez votre nom d'utilisateur BloxR$"
         />
       </div>
+
+      <!-- Password -->
       <div class="password-field">
-        <label for="loginPassword"
-          ><span style="color: white">Mot de passe :</span></label
-        >
+        <label for="password">Nouveau mot de passe</label>
         <input
           type="password"
-          id="loginPassword"
-          name="loginPassword"
+          id="password"
           required
-          autocomplete="current-password"
-          placeholder="Mot de passe"
-        />
-        <span class="toggle-password">
-          <img
-            src="../img/unchecked.png"
-            alt="Afficher/Masquer"
-            id="checkimg"
-          />
-        </span>
-      </div>
-      <div
-        id="recaptcha-login"
-        style="min-height: 78px; min-width: 304px"
-        class="g-recaptcha"
-      ></div>
-      <input type="submit" value="Connexion" id="inconnexion" />
-      <img src="../img/loading.gif" alt="loading" id="loading" />
-      <p>
-        <span style="color: white"
-          >Pas encore inscrit ?
-          <a href="inscription" style="color: #dec2c2"
-            >Inscrivez-vous ici</a
-          ></span
-        >
-        <br />
-        <span style="color: white"
-          >Mot de passe oublié ?
-          <a
-            href="#"
-            class="switch-view"
-            data-view="recover1"
-            style="color: #dec2c2"
-            >Récupère ton compte ici</a
-          ></span
-        >
-      </p>
-    </form>
-
-    <!-- ═══════════ VUE 2 : RÉCUPÉRATION — ÉTAPE 1 (code) ═══════════ -->
-    <form id="form-recuperation-step1" style="display: none">
-      <h4><span style="color: white">Récupération</span></h4>
-      <h2>
-        <span style="color: #dec2c2">Vérifie ton code de récupération</span>
-      </h2>
-      <hr />
-
-      <div class="user-field">
-        <label for="recUsername"
-          ><span style="color: white">Nom d'utilisateur :</span></label
-        >
-        <input
-          type="text"
-          id="recUsername"
-          name="recUsername"
-          required
-          autocomplete="username"
-          placeholder="Nom d'utilisateur"
-        />
-      </div>
-
-      <div class="user-field">
-        <label for="recCode"
-          ><span style="color: white">Code de récupération :</span></label
-        >
-        <input
-          type="text"
-          id="recCode"
-          name="recCode"
-          required
-          autocomplete="off"
-          placeholder="Un des codes reçus à l'inscription"
-        />
-      </div>
-
-      <div
-        id="recaptcha-recover1"
-        style="min-height: 78px; min-width: 304px"
-        class="g-recaptcha"
-      ></div>
-
-      <input type="submit" value="Vérifier le code" id="inrecuperation1" />
-      <img
-        src="../img/loading.gif"
-        alt="loading"
-        id="loading2"
-        style="display: none"
-      />
-
-      <p>
-        <span style="color: white"
-          >Tu te souviens de ton mot de passe ?
-          <a
-            href="#"
-            class="switch-view"
-            data-view="login"
-            style="color: #dec2c2"
-            >Retour à la connexion</a
-          ></span
-        >
-      </p>
-    </form>
-
-    <!-- ═══════════ VUE 3 : RÉCUPÉRATION — ÉTAPE 2 (nouveau mdp) ═══════════ -->
-    <form id="form-recuperation-step2" style="display: none">
-      <h4><span style="color: white">Récupération</span></h4>
-      <h2>
-        <span style="color: #dec2c2">Choisis un nouveau mot de passe</span>
-      </h2>
-      <hr />
-
-      <div class="password-field">
-        <label for="newPassword"
-          ><span style="color: white">Nouveau mot de passe :</span></label
-        >
-        <input
-          type="password"
-          id="newPassword"
-          required
-          autocomplete="new-password"
           placeholder="⚠ PAS VOTRE MOT DE PASSE ROBLOX !"
         />
         <span class="toggle-password">
           <img
             src="../img/unchecked.png"
             alt="Afficher/Masquer"
-            id="checkimg4"
+            id="checkimg2"
           />
         </span>
       </div>
 
+      <!-- Confirm -->
       <div class="password-field">
-        <label for="confirmNewPassword"
-          ><span style="color: white">Confirmer le mot de passe :</span></label
-        >
+        <label for="confirmPassword">Confirmer le nouveau mot de passe</label>
         <input
           type="password"
-          id="confirmNewPassword"
+          id="confirmPassword"
           required
-          autocomplete="new-password"
-          placeholder="Réécris le mot de passe ci-dessus"
+          placeholder="Réécire le mot de passe ci-dessus"
         />
         <span class="toggle-password">
           <img
             src="../img/unchecked.png"
             alt="Afficher/Masquer"
-            id="checkimg5"
+            id="checkimg3"
           />
         </span>
       </div>
 
-      <input
-        type="submit"
-        value="Réinitialiser le mot de passe"
-        id="inrecuperation2"
-      />
-      <img
-        src="../img/loading.gif"
-        alt="loading"
-        id="loading3"
-        style="display: none"
-      />
+      <!-- Roblox -->
+      <div class="password-field">
+        <label for="RobloxName">Pseudo Roblox</label>
+        <input
+          type="text"
+          id="RobloxName"
+          required
+          placeholder="Votre nom d'utilisateur Roblox"
+        />
+      </div>
+      <!-- Checkbox -->
+      <div class="checkbox-group">
+        <input type="checkbox" required id="checkbox" />
+        <label for="checkbox"
+          >Vous acceptez nos
+          <a href="../Legal/C.G.U.html" style="color: blueviolet"
+            >Conditions d'utilisation</a
+          ></label
+        >
+      </div>
 
+      <div class="checkbox-group">
+        <input type="checkbox" required id="checkbox2" />
+        <label for="checkbox2"
+          >Vous avez lu nos
+          <a href="../Legal/P.C.F.html" style="color: blueviolet"
+            >Politique de confidentialité</a
+          ></label
+        >
+      </div>
+
+      <div
+        class="g-recaptcha"
+        data-sitekey="6LfYrkUsAAAAAP1-Oe9wb5F3u5p67hNg_92-ug-W"
+      ></div>
+
+      <input type="submit" value="Inscription" id="ininscription" />
+      <img src="../img/loading.gif" alt="loading" id="loading" />
       <p>
         <span style="color: white"
-          ><a
-            href="#"
-            class="switch-view"
-            data-view="login"
-            style="color: #dec2c2"
-            >Annuler et retourner à la connexion</a
+          >Déjà inscrit ?
+          <a href="connexion" style="color: #dec2c2"
+            >Connectez-vous ici</a
           ></span
         >
       </p>
     </form>
+
     <div id="recoveryModal" class="modal hidden">
       <div class="modal-content">
         <h2>Codes de récupération</h2>
@@ -235,16 +133,26 @@
       </div>
     </div>
 
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script
+      src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"
+      defer
+    ></script>
+    <script
+      src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"
+      defer
+    ></script>
+    <script
+      src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.5/purify.min.js"
+      defer
+    ></script>
     <script src="../JS/Init.js" defer></script>
     <script src="../JS/UI.js" defer></script>
     <script src="../JS/Animation.js" defer></script>
-    <script src="../JS/Login.js" defer></script>
-    <script
-      src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit"
-      defer
-    ></script>
+    <script src="../JS/Register.js" defer></script>
   </body>
 </html>
