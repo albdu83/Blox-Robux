@@ -1111,59 +1111,10 @@
         src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.5/purify.min.js"
         defer
       ></script>
-      <script src="../JS/Server.js" defer></script>
+      <script src="../JS/Init.js" defer></script>
+      <script src="../JS/UI.js" defer></script>
       <script src="../JS/Animation.js" defer></script>
       <script src="../JS/SysRbx.js" defer></script>
-      <script>
-        document.addEventListener("DOMContentLoaded", () => {
-          const barres = document.getElementById("logo3");
-          const btns = document.getElementById("btns");
-          const soldeBox = document.getElementById("solde-box");
-          const navBtns = document.getElementById("btns");
-
-          function handleResponsive() {
-            if (!barres || !navBtns || !soldeBox) return;
-
-            if (window.innerWidth >= 1024) {
-              barres.style.display = "none";
-              navBtns.style.display = "flex";
-              soldeBox.style.display = "flex";
-            } else {
-              barres.style.display = "block";
-              navBtns.style.display = "none";
-              soldeBox.style.display = "none";
-            }
-          }
-
-          handleResponsive();
-          window.addEventListener("resize", handleResponsive);
-
-          const header = document.querySelector("header");
-
-          window.addEventListener("scroll", () => {
-            if (window.scrollY > 50) {
-              header.classList.add("scrolled");
-            } else {
-              header.classList.remove("scrolled");
-            }
-          });
-        });
-        (function () {
-          const helpSelect = document.getElementById("HelpType");
-          const sections = document.querySelectorAll(".help-section");
-
-          function showSection(id) {
-            sections.forEach(function (section) {
-              section.classList.toggle("active", section.id === id);
-            });
-          }
-
-          // Bascule quand on change le <select>
-          helpSelect.addEventListener("change", function () {
-            showSection(helpSelect.value);
-          });
-        })();
-      </script>
       <div class="separator" style="visibility: hidden"></div>
       <div class="separator" style="visibility: hidden"></div>
       <div class="separator"></div>
