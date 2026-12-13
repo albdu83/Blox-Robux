@@ -849,6 +849,59 @@ header ul li a.active {
   color: white;
 }
 
+#disconnect {
+  text-align: center;
+  background: linear-gradient(#5146b3, #2c4fb1);
+  position: absolute;
+  height: 100vh;
+  width: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5%;
+}
+
+#disconnect h1 {
+  font-size: clamp(21px, 4vw, 44px);
+}
+
+#disconnect h2 {
+  font-size: clamp(15px, 2vw, 28px);
+}
+
+#disconnect a {
+  width: auto !important;
+  max-width: 100%;
+  min-width: 220px;
+
+  white-space: nowrap;
+
+  text-decoration: none;
+
+  padding: 0.6em 1.4em;
+  font-size: 1rem;
+  font-weight: bold;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(#44d87d, #11e6b0);
+  color: rgb(56, 56, 56);
+  border-radius: 8px;
+  transform: scale(1);
+  transition: transform 0.3s ease;
+}
+
+#disconnect a:hover {
+  transform: scale(0.9);
+}
+
+#disconnect a:active {
+  transform: scale(1);
+}
+
 /* MOBILE */
 
 @media (max-width: 900px) {
