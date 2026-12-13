@@ -35,7 +35,11 @@
           <li>
             <a id="lien-profil" href="#">
               <span>Aucun compte</span>
-              <img id="avatar-roblox" src="../img/default-avatar.png" alt="Avatar Roblox" />
+              <img
+                id="avatar-roblox"
+                src="../img/default-avatar.png"
+                alt="Avatar Roblox"
+              />
             </a>
           </li>
           <li><a id="btnAccueil" href="../">Accueil</a></li>
@@ -247,19 +251,9 @@
       defer
     ></script>
 
-    <script src="../JS/Server.js" defer></script>
+    <script src="../JS/Init.js" defer></script>
+    <script src="../JS/UI.js" defer></script>
     <script src="../JS/Animation.js" defer></script>
-    <script>
-      const header = document.querySelector("header");
-
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 50) {
-          header.classList.add("scrolled");
-        } else {
-          header.classList.remove("scrolled");
-        }
-      });
-    </script>
     <div class="separator"></div>
 
     <div id="Block">
@@ -277,7 +271,12 @@
               <li><a href="Bio">Biographie du site</a></li>
               <li><a href="Security">Paiements sécurisés</a></li>
               <li><a href="Support">Support</a></li>
-              <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@bloxrbx.fr">Nous contacter</a></li>
+              <li>
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@bloxrbx.fr"
+                  >Nous contacter</a
+                >
+              </li>
             </ul>
           </div>
 
