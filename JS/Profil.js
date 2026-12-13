@@ -68,6 +68,20 @@ document.addEventListener("DOMContentLoaded", async () => {
       document.getElementById("motdepasse").textContent = date;
       document.getElementById("nbConnexions").textContent =
         data.nbConnexions ?? "0";
+
+      const container = document.getElementById("Roles-Container");
+      container.replaceChildren();
+
+      const roles = Object.entries(data.roles ?? {})
+        .filter(([, owned]) => owned)
+        .map(([key]) => key.replace(/^role_/, ""));
+
+      for (const role of roles) {
+        const roleDiv = document.createElement("div");
+        roleDiv.className = "role-item";
+        roleDiv.textContent = role;
+        container.appendChild(roleDiv);
+      }
     } catch (err) {
       console.error("Erreur mise à jour profil :", err);
     }
