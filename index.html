@@ -321,45 +321,6 @@
       </div>
       <div class="side empty"></div>
     </div>
-    <script>
-      document.getElementById("a").addEventListener("click", async () => {
-        document.getElementById("warn").style.display = "none";
-        try {
-          await firebase.auth().signOut();
-          window.location.reload();
-        } catch (e) {}
-      });
-      document.getElementById("b").addEventListener("click", () => {
-        document.getElementById("warn").style.display = "none";
-      });
-
-      const header = document.querySelector("header");
-      window.addEventListener("scroll", () => {
-        header.classList.toggle("scrolled", window.scrollY > 50);
-      });
-
-      // Fade in scroll
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) e.target.classList.add("show");
-          });
-        },
-        { threshold: 0.15 },
-      );
-      document
-        .querySelectorAll(".fade-in")
-        .forEach((el) => observer.observe(el));
-
-      // boutons notallowed
-      document.querySelectorAll(".notallowed").forEach((el) => {
-        el.addEventListener("click", () =>
-          alert(
-            "Page indisponible pour le moment. Le site est encore en cours de développement.",
-          ),
-        );
-      });
-    </script>
 
     <script
       src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"
@@ -378,7 +339,9 @@
       defer
     ></script>
     <script src="JS/Animation.js" defer></script>
-    <script src="JS/Server.js" defer></script>
+    <script src="JS/Init.js" defer></script>
+    <script src="JS/UI.js" defer></script>
+    <script src="JS/UI_Management.js" defer></script>
     <script
       type="text/javascript"
       src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
