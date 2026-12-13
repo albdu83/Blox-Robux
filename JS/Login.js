@@ -179,7 +179,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         resetUI();
         alert("Connexion réussie ✅");
-        window.location.href = "../Pages/Offres";
+        const redirectPage =
+          new URLSearchParams(window.location.search).get("redirect") || null;
+        const redirectFolder =
+          new URLSearchParams(window.location.search).get("folder") || null;
+        let redirectUrl = null;
+        if (redirectPage) {
+          redirectUrl = redirectFolder
+            ? `../${redirectFolder}/${redirectPage}`
+            : `../Pages/${redirectPage}`;
+        }
+        if (redirectUrl) {
+          window.location.href = redirectUrl;
+        } else {
+          window.location.href = "../Pages/Offres";
+        }
       } catch (err) {
         console.error(err);
         resetUI();
