@@ -1266,8 +1266,3 @@ header.scrolled {
   opacity: 1;
   transform: translateY(0);
 }
-
-.notallowed {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
