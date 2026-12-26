@@ -71,7 +71,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!lastGiveaway) {
       lastGiveawayContainer.innerHTML = `
         <div class="section-heading">
-          <span class="section-icon">🏆</span>
           <div>
             <h2>Dernier Giveaway</h2>
             <p>Les résultats de nos précédents événements</p>
@@ -79,7 +78,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         </div>
 
         <div class="empty-state">
-          <span class="empty-icon">🎁</span>
           <h3>Aucun Giveaway terminé</h3>
           <p>Les résultats apparaîtront ici après le prochain Giveaway.</p>
         </div>
@@ -97,7 +95,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     lastGiveawayContainer.innerHTML = `
       <div class="section-heading">
-        <span class="section-icon">🏆</span>
         <div>
           <h2>Dernier Giveaway</h2>
           <p>Découvrez les derniers résultats</p>
@@ -107,12 +104,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       <div class="giveaway-content">
 
         <div class="content-label">
-          <span>🎁</span>
           Prix remporté
         </div>
 
         <div class="card prize">
-          <div class="prize-icon">💰</div>
+          <img class="prize-icon" src="../img/Robux.png" alt="Prix" style="height: 60px; width: 60px; margin-bottom: 15px" />
 
           <div class="prize-info">
             <strong class="prize-name">
@@ -127,7 +123,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         </div>
 
         <div class="content-label">
-          <span>👑</span>
           ${winners.length > 1 ? "Gagnants" : "Gagnant"}
         </div>
 
@@ -154,7 +149,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         <div class="giveaway-stats">
           <div class="stat-item">
-            <span class="stat-icon">👥</span>
             <div>
               <strong>${formatNumber(participants)}</strong>
               <span>Participants</span>
@@ -162,7 +156,6 @@ document.addEventListener("DOMContentLoaded", async () => {
           </div>
 
           <div class="stat-item">
-            <span class="stat-icon">🎁</span>
             <div>
               <strong>${formatNumber(lastGiveaway.robux)} R$</strong>
               <span>Mis en jeu</span>
@@ -188,7 +181,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     giveawayContainer.innerHTML = `
       <div class="section-heading">
-        <span class="section-icon">🎉</span>
         <div>
           <h2>Giveaway en cours</h2>
           <p>Tentez votre chance et remporte des Robux !</p>
@@ -199,12 +191,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         <!-- Prix -->
         <div class="content-label">
-          <span>🎁</span>
           À gagner
         </div>
 
         <div class="card prize">
-          <div class="prize-icon">💰</div>
+          <img class="prize-icon" src="../img/Robux.png" alt="Prix" />
 
           <div class="prize-info">
             <strong class="prize-name">
@@ -220,7 +211,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         <!-- Conditions -->
         <div class="content-label">
-          <span>📋</span>
           Conditions de participation
         </div>
 
@@ -464,10 +454,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         giveawayContainer.innerHTML = `
           <div class="section-heading">
-            <span class="section-icon">🎁</span>
             <div>
               <h2>Aucun Giveaway en cours</h2>
-              <p>De nouvelles récompenses arrivent bientôt !</p>
+              <p style="text-align: start;">
+                De nouvelles récompenses arrivent bientôt !
+              </p>
             </div>
           </div>
 
