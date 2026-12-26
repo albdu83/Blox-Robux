@@ -450,7 +450,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
         const amount = document.createElement("span");
         amount.className = "neg";
-        amount.textContent = Math.abs(Number(transaction.amount || 0)) + " R$";
+        amount.textContent = "-" + Math.abs(Number(transaction.amount || 0)) + " R$";
         row.append(number, reference, amount);
         ui.transactions.append(row);
       });
