@@ -434,7 +434,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const row = document.createElement("div");
         row.className = "transaction";
         const number = document.createElement("span");
-        number.textContent = `${state.transactions.length - index} - Retrait`;
+        number.innerHTML = `<strong>N° ${state.transactions.length - index}</strong>`;
         const reference = document.createElement("button");
         reference.type = "button";
         reference.className = "copy-id";
@@ -450,7 +450,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
         const amount = document.createElement("span");
         amount.className = "neg";
-        amount.textContent = money(Math.abs(Number(transaction.amount || 0)));
+        amount.textContent = Math.abs(Number(transaction.amount || 0)) + " R$";
         row.append(number, reference, amount);
         ui.transactions.append(row);
       });
@@ -702,11 +702,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       state.amount = amount;
       if (ui.priceHint) {
         const gamePassPrice = Math.round(amount / 0.7);
-        ui.priceHint.textContent = `Vous indiquerez ${gamePassPrice} R$ dans l'encadré rouge.`;
+        ui.priceHint.innerHTML = `Vous indiquerez <div class="price">${gamePassPrice}</div> R$ dans l'encadré rouge pour le prix de votre serveur privé.`;
       }
       if (ui.priceText) {
         const gamePassPrice = Math.round(amount / 0.7);
-        ui.priceText.textContent = `Vous indiquerez ${gamePassPrice} R$ dans l'encadré rouge pour le prix de votre Game-Pass.`;
+        ui.priceText.innerHTML = `Vous indiquerez <div class="price">${gamePassPrice}</div> R$ dans l'encadré rouge pour le prix de votre Game-Pass.`;
       }
       OpenWithdrawalType();
       return true;
