@@ -406,6 +406,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     }, 50);
   }
 
+  function ButtonText(transaction) {
+    const isMobile = () => window.matchMedia("(max-width: 460px)").matches;
+    const text = isMobile()? "Copier l'ID" : `ID : ${transaction.id || "indisponible"}`;
+    return text
+  }
+
   function renderTransactions() {
     if (!ui.transactions) return;
     ui.transactions.replaceChildren();
@@ -438,13 +444,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         const reference = document.createElement("button");
         reference.type = "button";
         reference.className = "copy-id";
-        reference.textContent = `ID : ${transaction.id || "indisponible"}`;
+        reference.textContent = ButtonText(transaction);
         reference.addEventListener("click", async () => {
           if (!transaction.id || !navigator.clipboard) return;
           await navigator.clipboard.writeText(String(transaction.id));
           reference.textContent = "ID copié";
           setTimeout(
-            () => (reference.textContent = `ID : ${transaction.id}`),
+            () => (reference.textContent = ButtonText(transaction)),
             1200,
           );
         });
