@@ -2151,15 +2151,35 @@ body.offerwall-mode .offers-container:first-of-type {
 
 .mini-card {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 10px;
-  padding: 15px;
+  gap: 16px;
+  padding: 10px 15px;
   border-radius: 12px;
   background: #1f1f25;
   color: #f4f4f5;
   font-size: 0.85rem;
   border: 1px solid #34343c;
+}
+
+.mini-card img {
+  height: 40px;
+  opacity: 0.8;
+}
+
+.mini-card p {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.mini-card a {
+  color: #7c8fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.mini-card a:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 480px) {
