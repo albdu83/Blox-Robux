@@ -282,4 +282,59 @@ document.addEventListener("DOMContentLoaded", async () => {
       })
       .catch(() => alert("Impossible de copier"));
   });
+
+  if (document.querySelector(".preview-carousel")) {
+    document.querySelectorAll(".preview-carousel").forEach((carousel) => {
+      const track = carousel.querySelector(".preview-track");
+      const images = [...track.querySelectorAll("img")];
+      const prev = carousel.querySelector(".prev");
+      const next = carousel.querySelector(".next");
+      const indicators = carousel.parentElement.querySelector(
+        ".carousel-indicators",
+      );
+
+      let currentIndex = 0;
+
+      images.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.setAttribute("aria-label", `Afficher l'image ${index + 1}`);
+
+        dot.addEventListener("click", () => {
+          currentIndex = index;
+          updateCarousel();
+        });
+
+        indicators.appendChild(dot);
+      });
+
+      const dots = [...indicators.querySelectorAll("button")];
+
+      function updateCarousel() {
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        dots.forEach((dot, index) => {
+          dot.classList.toggle("active", index === currentIndex);
+        });
+
+        prev.disabled = currentIndex === 0;
+        next.disabled = currentIndex === images.length - 1;
+      }
+
+      prev.addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateCarousel();
+        }
+      });
+
+      next.addEventListener("click", () => {
+        if (currentIndex < images.length - 1) {
+          currentIndex++;
+          updateCarousel();
+        }
+      });
+
+      updateCarousel();
+    });
+  }
 });
