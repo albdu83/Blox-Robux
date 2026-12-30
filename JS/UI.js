@@ -193,6 +193,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         btnprofil.textContent = "Profil";
         btnConnexion.textContent = "Commencer";
         btnConnexion.href = "./Pages/Offres";
+        btn_lb.style.display = "flex";
+        btn_Giveaways.style.display = "flex";
+        btn_retrait.style.display = "flex";
+        btn_lb.textContent = "Leaderboard";
+        btn_Giveaways.textContent = "Retirer";
+        btn_retrait.textContent = "Giveaways";
 
         btnInscription.onclick = () => {
           if (warn) warn.style.display = "flex";
