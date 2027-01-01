@@ -2182,6 +2182,81 @@ body.offerwall-mode .offers-container:first-of-type {
   color: var(--accent);
 }
 
+#stats-container {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  height: 100px;
+  padding: 5px;
+  white-space: nowrap;
+  overflow-y: hidden;
+  overflow-x: scroll;
+  -webkit-overflow-scrolling: touch;
+  transform: scaleY(-1);
+  margin-top: 5px;
+}
+
+#stats-container > * {
+  transform: scaleY(-1);
+}
+
+#stats-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+#stats-container::-webkit-scrollbar-track {
+  background: #1f1f25;
+  border-radius: 8px;
+}
+
+#stats-container::-webkit-scrollbar-thumb {
+  background: #6366f1;
+  border-radius: 8px;
+}
+
+#stats-container::-webkit-scrollbar-thumb:hover {
+  background: #4f46e5;
+}
+
+.stat-item {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  color: #f4f4f5;
+  font-size: 0.65rem;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+}
+
+.stat-value {
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: #dacc12;
+}
+
+.stat-date {
+  font-size: 0.65rem;
+  color: #a1a1aa;
+}
+
+.withdraw {
+  background: #8bcea76c;
+  border: rgb(105, 155, 125) 2px solid;
+}
+
+.transaction {
+  background: #8a8bd36c;
+  border: rgb(127, 138, 201) 2px solid;
+}
+
+#stats-container img {
+  width: 50px;
+  height: 50px;
+  
+}
+
 @media (max-width: 480px) {
   .notifications-wrapper {
     top: auto;
@@ -2220,6 +2295,10 @@ body.offerwall-mode .offers-container:first-of-type {
 
 /* Responsive */
 @media (max-width: 480px) {
+  #stats-container::-webkit-scrollbar {
+    display: none;
+  }
+
   .modal {
     padding: 18px;
     border-radius: 12px;
