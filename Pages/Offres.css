@@ -2220,7 +2220,7 @@ body.offerwall-mode .offers-container:first-of-type {
 
 .stat-item {
   flex: 1;
-  padding: 12px;
+  padding: 0 12px;
   border-radius: 12px;
   color: #f4f4f5;
   font-size: 0.65rem;
