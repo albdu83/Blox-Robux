@@ -1,10 +1,12 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const { auth, db } = await initFirebase();
   if (!auth || !db) return console.error("Firebase non initialisé");
-  
+
   /* =========================
      ELEMENTS
   ========================= */
+  const StatsContainer = document.getElementById("stats-container");
+
   const tabs = document.querySelectorAll(".tab-btn");
   const panels = document.querySelectorAll(".tab-panel");
   const header = document.querySelector("header");
@@ -13,7 +15,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const boostBanner = document.getElementById("boost-banner");
   const boostPercentEl = document.getElementById("boost-banner");
-    const loadinggif = document.getElementById("sous-container-wrapper");
+  const loadinggif = document.getElementById("sous-container-wrapper");
   if (loadinggif) loadinggif.style.display = "flex";
 
   /* =========================
@@ -509,6 +511,63 @@ document.addEventListener("DOMContentLoaded", async () => {
         };
       }
 
+      async function LoadStats() {
+        if (!StatsContainer) return;
+
+        try {
+          const token = await user.getIdToken();
+          const res = await fetch(`${API_BASE_URL}/api/GetTandW`, {
+            method: "POST",
+            headers: { Authorization: "Bearer " + token },
+          });
+          if (!res.ok) throw new Error(`Erreur ${res.status}`);
+
+          const { AllStats } = await res.json();
+          StatsContainer.replaceChildren();
+
+          AllStats.forEach((event) => {
+            const item = document.createElement("div");
+            item.classList.add("stat-item", event.type);
+
+            if (event.url) {
+              const img = document.createElement("img");
+              img.src = event.url;
+              img.alt = "";
+              item.appendChild(img);
+            }
+
+            let label = "";
+
+            if (event.type === "withdraw") {
+              label = "effectué un retrait";
+            } else if (event.type === "transaction") {
+              label = "complétée une offre";
+            }
+
+            const title = document.createElement("div");
+            title.classList.add("stat-title");
+            title.textContent = `${event.username} à ${label}`;
+
+            const value = document.createElement("div");
+            value.classList.add("stat-value");
+            value.textContent = `Montant: ${event.amount || event.currentAmount}`;
+            const dateEl = document.createElement("div");
+            dateEl.classList.add("stat-date");
+            const date = new Date(event.date).toLocaleDateString("fr-FR");
+            dateEl.textContent = `${date}`;
+            const text_container = document.createElement("div");
+            text_container.classList.add("stat-text-container");
+            text_container.append(title, value, dateEl);
+
+            item.append(text_container);
+            StatsContainer.appendChild(item);
+          });
+        } catch (err) {
+          console.error(err);
+          StatsContainer.textContent = "Impossible de charger l'historique.";
+        }
+      }
+
       document
         .getElementById("back-btn")
         ?.addEventListener("click", closeViewer);
@@ -517,6 +576,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (currentUrl) window.open(currentUrl, "_blank");
       });
 
+      LoadStats();
       initOffers();
       let resizeTimeout;
 
